@@ -13,14 +13,43 @@
         radial-gradient(circle at 90% 100%, rgba(167, 139, 250, 0.16), transparent 48%),
         #060b16;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 28px 16px;
+    }
+    .back-home {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(13, 23, 42, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      backdrop-filter: blur(8px);
+      color: rgba(226, 232, 240, 0.82);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      user-select: none;
+      transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
+      z-index: 5;
+    }
+    .back-home:hover {
+      color: #e0f2fe;
+      border-color: rgba(125, 211, 252, 0.65);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+    }
+    .scroll-tip {
+      display: none;
+      margin: 10px auto 0;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: rgba(148, 163, 184, 0.7);
     }
     .canvas-wrap {
       width: 100%;
       max-width: 1200px;
+      min-width: 960px;
+      margin: 0 auto;
       background: #0a1020;
       border: 1px solid rgba(125, 165, 255, 0.18);
       border-radius: 20px;
@@ -33,12 +62,20 @@
       width: 100%;
       border-radius: 14px;
     }
+
+    @media screen and (max-width: 1000px) {
+      body { padding: 24px 12px 30px; }
+      .scroll-tip { display: block; }
+    }
   </style>
 </head>
 <body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
   <div class="canvas-wrap">
     <canvas id="arch"></canvas>
   </div>
+  <p class="scroll-tip">屏幕较窄时可左右滑动查看完整架构图</p>
 
   <script>
     const canvas = document.getElementById('arch');
@@ -280,7 +317,9 @@
     /* ---------------- 层间连接 ---------------- */
     function drawConnectors(time) {
       const cx = DW / 2;
-      for (let i = 0; i < LAYERS.length - 1; i++) {
+
+      // 用户层 → 接入层 → 业务层 → 数据层：实线箭头 + 流动光点
+      for (let i = 0; i < LAYERS.length - 2; i++) {
         const fromY = LAYERS[i].y + LAYERS[i].h + 1;
         const toY = LAYERS[i + 1].y - 1;
 
@@ -320,6 +359,28 @@
         ctx.fillStyle = '#7dd3fc';
         ctx.fill();
       }
+
+      // 数据层 → 支撑层：虚线连接，表示横切能力而非数据流向
+      const dataLayer = LAYERS[3];
+      const supportLayer = LAYERS[4];
+      const dashFrom = dataLayer.y + dataLayer.h + 1;
+      const dashTo = supportLayer.y - 3;
+
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(192, 132, 252, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, dashFrom);
+      ctx.lineTo(cx, dashTo);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(192, 132, 252, 0.7)';
+      ctx.font = '500 10px "Microsoft YaHei", Arial, sans-serif';
+      ctx.fillText('横切支撑能力 · 作用于以上所有层', cx + 12, (dashFrom + dashTo) / 2);
     }
 
     /* ---------------- 底部说明 / 图例 ---------------- */
@@ -349,7 +410,7 @@
 
       ctx.fillStyle = 'rgba(100, 116, 139, 0.9)';
       ctx.font = '400 11px "Microsoft YaHei", Arial, sans-serif';
-      ctx.fillText('绘制方式：Canvas 2D  ·  用户层 → 接入层 → 业务层 → 数据层  ·  支撑层提供全局能力', 248, y);
+      ctx.fillText('杨长鉷 · 计算机 24002 班 · 24001010228 · Canvas 2D 绘制', 248, y);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = 'rgba(125, 211, 252, 0.55)';

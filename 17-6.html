@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>17-6 Promise 做早餐</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Microsoft YaHei', Arial, sans-serif;
+      background: #f2f5f4;
+      color: #1f2937;
+      min-height: 100vh;
+      padding: 34px 20px 50px;
+      line-height: 1.7;
+    }
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+      border: 1px solid #bbb;
+      border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+    .back-home:hover { background: linear-gradient(180deg, #fff 0%, #ececec 100%); }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* 顶部 */
+    .hero { margin-bottom: 16px; }
+    .hero h1 {
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: #123b33;
+      margin-bottom: 4px;
+    }
+    .hero h1 span { color: #0f766e; }
+    .hero .sub {
+      font-size: 12.5px;
+      color: #7b8a87;
+      letter-spacing: 1px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 14px 0 10px;
+    }
+    .btn {
+      padding: 9px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #fff;
+      cursor: pointer;
+      transition: filter 0.2s, opacity 0.2s;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.start { background: #16a34a; }
+    .btn.ghost {
+      background: #fff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .btn.ghost:hover:not(:disabled) { background: #f8fafc; }
+
+    /* 状态条 */
+    .statbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+    }
+    .statbar .time {
+      font-family: Consolas, 'Monaco', monospace;
+      font-size: 14px;
+      color: #0f766e;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .statbar .track {
+      flex: 1;
+      min-width: 160px;
+      height: 8px;
+      border-radius: 999px;
+      background: #eef2f1;
+      overflow: hidden;
+    }
+    .statbar .track i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #14b8a6, #22c55e);
+      transition: width 0.1s linear;
+    }
+    .state {
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+      white-space: nowrap;
+    }
+    .state.run { background: #fef3c7; color: #b45309; }
+    .state.done { background: #dcfce7; color: #15803d; }
+
+    /* 布局 */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 18px rgba(20, 60, 50, 0.06);
+    }
+    .card h2 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      color: #123b33;
+      margin-bottom: 16px;
+    }
+    .card h2::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: #0f766e;
+    }
+
+    /* 流水线 */
+    .stage {
+      position: relative;
+      padding: 12px 0 12px 38px;
+    }
+    .stage:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 40px;
+      bottom: -6px;
+      width: 2px;
+      background: #e6eeec;
+    }
+    .stage .no {
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e6f4f1;
+      border: 1px solid #cfe3de;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .stage.running .no { background: #fef3c7; border-color: #fde68a; color: #b45309; }
+    .stage.done .no { background: #dcfce7; border-color: #bbf7d0; color: #15803d; }
+
+    .stage-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .stage-head b { font-size: 13.5px; color: #334155; }
+    .stage-head em {
+      font-style: normal;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .stage-head .chip {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .stage-head .chip.running { background: #fef3c7; color: #b45309; }
+    .stage-head .chip.done { background: #dcfce7; color: #15803d; }
+    .stage-head .chip.lost { background: #f1f5f9; color: #b0bac5; text-decoration: line-through; }
+
+    .subs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .subs.one { grid-template-columns: 1fr; }
+
+    .sub {
+      border: 1px solid #e8efed;
+      border-radius: 9px;
+      padding: 9px 12px 10px;
+      background: #fbfdfc;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .sub.done { border-color: #bbf7d0; background: #f3fdf7; }
+    .sub.lost { opacity: 0.6; }
+
+    .sub-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 7px;
+    }
+    .sub-top b { font-weight: 600; color: #334155; }
+    .sub-top span { color: #94a3b8; font-family: Consolas, monospace; }
+
+    .bar {
+      height: 6px;
+      border-radius: 999px;
+      background: #eef2f1;
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2dd4bf, #16a34a);
+    }
+
+    /* 日志 */
+    .log {
+      height: 250px;
+      overflow-y: auto;
+      background: #101820;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: Consolas, 'Monaco', monospace;
+      font-size: 11.5px;
+      line-height: 1.9;
+    }
+    .log .entry { color: #cbd5e1; word-break: break-all; }
+    .log .ts { color: #64748b; margin-right: 6px; }
+    .log .entry.ok { color: #86efac; }
+    .log .entry.warn { color: #fcd34d; }
+    .log .entry.info { color: #7dd3fc; }
+
+    /* 代码 */
+    pre {
+      background: #16324f;
+      color: #dbeafe;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-family: Consolas, 'Monaco', monospace;
+      font-size: 11.5px;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+    .c-comment { color: #7dd3a0; }
+    .c-key { color: #f9a8d4; }
+    .c-num { color: #fcd34d; }
+
+    .foot {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+    }
+
+    @media screen and (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .subs { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
+  <div class="container">
+    <div class="hero">
+      <h1>用 <span>Promise</span> 做一顿早餐</h1>
+      <p class="sub">async / await + Promise.race + Promise.all —— 模拟真实厨房流水线 ｜ 杨长鉷 · 计算机 24002 班 · 24001010228</p>
+    </div>
+
+    <div class="controls">
+      <button class="btn start" id="startBtn">开始做早餐</button>
+      <button class="btn ghost" id="resetBtn">重置</button>
+    </div>
+
+    <div class="statbar">
+      <span class="time" id="elapsed">0.0s</span>
+      <div class="track"><i id="timeBar"></i></div>
+      <span class="state" id="state">状态：待开始</span>
+    </div>
+
+    <div class="layout">
+      <section class="card">
+        <h2>厨房流水线</h2>
+
+        <div class="stage" id="stage1">
+          <div class="no">1</div>
+          <div class="stage-head">
+            <b>买食材</b>
+            <em>谁先到用谁 · Promise.race</em>
+            <span class="chip">等待中</span>
+          </div>
+          <div class="subs">
+            <div class="sub" id="marketSub">
+              <div class="sub-top"><b>楼下便利店（步行）</b><span>5s</span></div>
+              <div class="bar"><i id="marketBar"></i></div>
+            </div>
+            <div class="sub" id="onlineSub">
+              <div class="sub-top"><b>线上生鲜配送</b><span>7s</span></div>
+              <div class="bar"><i id="onlineBar"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage2">
+          <div class="no">2</div>
+          <div class="stage-head">
+            <b>煎蛋 + 烤面包</b>
+            <em>两个都要完成 · Promise.all</em>
+            <span class="chip">等待中</span>
+          </div>
+          <div class="subs">
+            <div class="sub" id="eggSub">
+              <div class="sub-top"><b>煎蛋</b><span>4s</span></div>
+              <div class="bar"><i id="eggBar"></i></div>
+            </div>
+            <div class="sub" id="toastSub">
+              <div class="sub-top"><b>烤面包</b><span>3s</span></div>
+              <div class="bar"><i id="toastBar"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage3">
+          <div class="no">3</div>
+          <div class="stage-head">
+            <b>摆盘</b>
+            <em>等前面的都完成 · 串行</em>
+            <span class="chip">等待中</span>
+          </div>
+          <div class="subs one">
+            <div class="sub" id="plateSub">
+              <div class="sub-top"><b>装盘、倒牛奶</b><span>1.5s</span></div>
+              <div class="bar"><i id="plateBar"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage4">
+          <div class="no">4</div>
+          <div class="stage-head">
+            <b>开吃</b>
+            <em>最后一步 · 串行</em>
+            <span class="chip">等待中</span>
+          </div>
+          <div class="subs one">
+            <div class="sub" id="eatSub">
+              <div class="sub-top"><b>享用早餐</b><span>1s</span></div>
+              <div class="bar"><i id="eatBar"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card" style="margin-bottom:18px">
+          <h2>实时日志</h2>
+          <div class="log" id="log"></div>
+        </div>
+
+        <div class="card">
+          <h2>async / await 代码</h2>
+          <pre><span class="c-key">async function</span> makeBreakfast() {
+  <span class="c-comment">// 阶段 1：Promise.race —— 谁先到用谁</span>
+  <span class="c-key">await</span> Promise.race([
+    buyNearby(<span class="c-num">5000</span>),   <span class="c-comment">// 便利店 5s</span>
+    buyOnline(<span class="c-num">7000</span>)    <span class="c-comment">// 线上 7s</span>
+  ]);
+
+  <span class="c-comment">// 阶段 2：Promise.all —— 两个都完成</span>
+  <span class="c-key">await</span> Promise.all([
+    fryEgg(<span class="c-num">4000</span>),      <span class="c-comment">// 煎蛋 4s</span>
+    toast(<span class="c-num">3000</span>)       <span class="c-comment">// 烤面包 3s</span>
+  ]);
+
+  <span class="c-comment">// 阶段 3、4：串行 await</span>
+  <span class="c-key">await</span> plate(<span class="c-num">1500</span>);
+  <span class="c-key">await</span> eat(<span class="c-num">1000</span>);
+}</pre>
+        </div>
+      </aside>
+    </div>
+
+    <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228 · 17-6 Promise 流水线</p>
+  </div>
+
+  <script>
+    var startBtn = document.getElementById("startBtn");
+    var resetBtn = document.getElementById("resetBtn");
+    var elapsedEl = document.getElementById("elapsed");
+    var timeBar = document.getElementById("timeBar");
+    var stateEl = document.getElementById("state");
+    var logEl = document.getElementById("log");
+
+    var gen = 0;          // 运行代次，重置后旧任务自动失效
+    var timers = [];      // 本轮所有 setInterval
+    var elapsedTimer = null;
+    var startTime = 0;
+    var TOTAL = 11.5;
+
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    function nowTag() {
+      var d = new Date();
+      return pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + "." + String(d.getMilliseconds()).padStart(3, "0");
+    }
+
+    function log(msg, type) {
+      var row = document.createElement("div");
+      row.className = "entry" + (type ? " " + type : "");
+      row.innerHTML = '<span class="ts">' + nowTag() + '</span>' + msg;
+      logEl.appendChild(row);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function setStage(stageEl, status) {
+      var chip = stageEl.querySelector(".chip");
+      var map = { running: ["进行中", "running"], done: ["已完成", "done"] };
+      if (status === "reset") {
+        chip.className = "chip";
+        chip.textContent = "等待中";
+        stageEl.classList.remove("running", "done");
+        return;
+      }
+      chip.className = "chip " + map[status][1];
+      chip.textContent = map[status][0];
+      stageEl.classList.remove("running", "done");
+      stageEl.classList.add(status);
+    }
+
+    // 带进度动画的延时任务
+    function wait(ms, barEl, myGen) {
+      return new Promise(function (resolve) {
+        var t0 = Date.now();
+        var iv = setInterval(function () {
+          if (myGen !== gen) return;
+          var p = Math.min(100, (Date.now() - t0) / ms * 100);
+          barEl.style.width = p + "%";
+        }, 80);
+        timers.push(iv);
+
+        setTimeout(function () {
+          clearInterval(iv);
+          if (myGen === gen) barEl.style.width = "100%";
+          resolve();
+        }, ms);
+      });
+    }
+
+    function resetVisuals() {
+      document.querySelectorAll(".bar i").forEach(function (bar) { bar.style.width = "0%"; });
+      document.querySelectorAll(".sub").forEach(function (sub) { sub.classList.remove("done", "lost"); });
+      ["stage1", "stage2", "stage3", "stage4"].forEach(function (id) {
+        setStage(document.getElementById(id), "reset");
+      });
+      elapsedEl.textContent = "0.0s";
+      timeBar.style.width = "0%";
+      stateEl.className = "state";
+      stateEl.textContent = "状态：待开始";
+    }
+
+    function stopAll() {
+      gen++;
+      timers.forEach(function (id) { clearInterval(id); });
+      timers = [];
+      if (elapsedTimer !== null) {
+        clearInterval(elapsedTimer);
+        elapsedTimer = null;
+      }
+    }
+
+    startBtn.addEventListener("click", async function () {
+      stopAll();
+      resetVisuals();
+      logEl.innerHTML = "";
+
+      var myGen = gen;
+      startTime = Date.now();
+      startBtn.disabled = true;
+      stateEl.className = "state run";
+      stateEl.textContent = "状态：进行中";
+
+      elapsedTimer = setInterval(function () {
+        var sec = (Date.now() - startTime) / 1000;
+        elapsedEl.textContent = sec.toFixed(1) + "s";
+        timeBar.style.width = Math.min(100, sec / TOTAL * 100) + "%";
+      }, 100);
+
+      log("点击「开始做早餐」，异步流水线启动", "info");
+
+      // 阶段 1：race
+      var s1 = document.getElementById("stage1");
+      setStage(s1, "running");
+      log("阶段 1：便利店 5s 与线上配送 7s 同时出发，Promise.race 取先到者");
+
+      var winner = await Promise.race([
+        wait(5000, document.getElementById("marketBar"), myGen).then(function () { return "market"; }),
+        wait(7000, document.getElementById("onlineBar"), myGen).then(function () { return "online"; })
+      ]);
+      if (myGen !== gen) return;
+
+      var marketSub = document.getElementById("marketSub");
+      var onlineSub = document.getElementById("onlineSub");
+      if (winner === "market") {
+        marketSub.classList.add("done");
+        onlineSub.classList.add("lost");
+        log("楼下便利店 5s 先到，采用它；线上配送稍后送达但不采用", "ok");
+      } else {
+        onlineSub.classList.add("done");
+        marketSub.classList.add("lost");
+        log("线上配送 7s 先到，采用它；便利店那一路放弃", "ok");
+      }
+      setStage(s1, "done");
+
+      // 阶段 2：all
+      var s2 = document.getElementById("stage2");
+      setStage(s2, "running");
+      log("阶段 2：煎蛋 4s 与烤面包 3s 并行，Promise.all 等两个都完成");
+
+      await Promise.all([
+        wait(4000, document.getElementById("eggBar"), myGen),
+        wait(3000, document.getElementById("toastBar"), myGen)
+      ]);
+      if (myGen !== gen) return;
+
+      document.getElementById("eggSub").classList.add("done");
+      document.getElementById("toastSub").classList.add("done");
+      log("煎蛋、烤面包都完成，Promise.all 结束，进入摆盘", "ok");
+      setStage(s2, "done");
+
+      // 阶段 3
+      var s3 = document.getElementById("stage3");
+      setStage(s3, "running");
+      log("阶段 3：摆盘 1.5s，串行等待");
+      await wait(1500, document.getElementById("plateBar"), myGen);
+      if (myGen !== gen) return;
+      document.getElementById("plateSub").classList.add("done");
+      setStage(s3, "done");
+      log("摆盘完成", "ok");
+
+      // 阶段 4
+      var s4 = document.getElementById("stage4");
+      setStage(s4, "running");
+      log("阶段 4：开吃 1s");
+      await wait(1000, document.getElementById("eatBar"), myGen);
+      if (myGen !== gen) return;
+      document.getElementById("eatSub").classList.add("done");
+      setStage(s4, "done");
+
+      clearInterval(elapsedTimer);
+      elapsedTimer = null;
+      elapsedEl.textContent = ((Date.now() - startTime) / 1000).toFixed(1) + "s";
+      timeBar.style.width = "100%";
+      stateEl.className = "state done";
+      stateEl.textContent = "状态：已完成";
+      log("早餐完成，总用时 " + elapsedEl.textContent, "ok");
+
+      startBtn.disabled = false;
+    });
+
+    resetBtn.addEventListener("click", function () {
+      stopAll();
+      resetVisuals();
+      logEl.innerHTML = "";
+      log("已重置：定时器全部清除，可以重新开始", "warn");
+      startBtn.disabled = false;
+    });
+
+    log("等待开始：点击「开始做早餐」启动异步流水线", "info");
+  </script>
+</body>
+</html>

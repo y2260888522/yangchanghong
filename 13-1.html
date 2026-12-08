@@ -22,12 +22,28 @@
   .colors .c1 { color: #e74c3c; } .colors .c2 { color: #2ecc71; } .colors .c3 { color: #f39c12; } .colors .c4 { color: #9b59b6; }
   .spin { animation: spin 2s linear infinite; display: inline-block; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .back-home {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 6px 16px;
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+    background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+    border: 1px solid #bbb;
+    border-radius: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    z-index: 10;
+  }
+  .back-home:hover { background: linear-gradient(180deg, #fff 0%, #ececec 100%); }
 </style>
 </head>
 <body>
+<a href="./index.html" class="back-home">← 返回首页</a>
 <header>
   <h1>Font Awesome 字体图标演示</h1>
-  <p>图标以字体（webfont）形式渲染：本地文件 fontawesome/css/all.min.css + fontawesome/webfonts/*</p>
+  <p>杨长鉷 · 计算机 24002 班 · 24001010228 ｜ 图标以字体（webfont）形式渲染，库已下载到本地 fontawesome/ 目录，离线也能显示</p>
 </header>
 <main>
   <h2>常用图标（实心 fa-solid）</h2>

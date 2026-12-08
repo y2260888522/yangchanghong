@@ -54,6 +54,23 @@
       color: #6e8fb4;
       letter-spacing: 1px;
     }
+    .header-left .back-home {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #9dd6ff;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .header-left .back-home:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(125, 211, 252, 0.6);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+    }
     .live-dot {
       width: 7px; height: 7px; border-radius: 50%;
       background: #34d399;
@@ -210,7 +227,10 @@
 <body>
   <div class="screen">
     <header class="header">
-      <div class="header-left"><span class="live-dot"></span>实时数据接入中</div>
+      <div class="header-left">
+        <a href="./index.html" class="back-home">← 返回首页</a>
+        <span class="live-dot"></span>实时数据接入中
+      </div>
       <div class="header-title">
         <h1>智慧电商数据大屏</h1>
         <p>E-COMMERCE REAL-TIME DATA SCREEN</p>
@@ -299,19 +319,21 @@
     </main>
 
     <div class="footer">
-      <span>数据源：电商业务中台模拟数据 · 10 秒刷新</span>
-      <span>ECharts 本地渲染 · 地理数据 GeoJSON · 18-8</span>
+      <span>数据源：电商业务中台模拟数据 · 每 10 秒自动刷新 <b id="refreshTag" style="color:#7dd3fc;font-weight:500"></b></span>
+      <span>杨长鉷 · 计算机 24002 班 · 24001010228 · 18-8</span>
     </div>
   </div>
 
   <script>
     const charts = [];
+    const chartMap = {};
 
     function initChart(id, option) {
       const dom = document.getElementById(id);
       const chart = echarts.init(dom, null, { renderer: 'canvas' });
       chart.setOption(option);
       charts.push(chart);
+      chartMap[id] = chart;
       new ResizeObserver(function () { chart.resize(); }).observe(dom);
       return chart;
     }
@@ -588,6 +610,7 @@
       const prefix = el.dataset.prefix || '';
       const suffix = el.dataset.suffix || '';
       const start = performance.now();
+      el.dataset.base = target;
 
       function tick(now) {
         const p = Math.min(1, (now - start) / 1200);
@@ -597,6 +620,71 @@
       }
       requestAnimationFrame(tick);
     });
+
+    /* ---------- 每 10 秒模拟刷新 ---------- */
+    (function autoRefresh() {
+      const kpiEls = Array.prototype.slice.call(document.querySelectorAll('.kpi-value'));
+      const channelBase = [420, 360, 280, 180, 90];
+
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      function stamp() {
+        const d = new Date();
+        const tag = document.getElementById('refreshTag');
+        if (tag) {
+          tag.textContent = '· 更新于 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+        }
+      }
+
+      setInterval(function () {
+        // KPI 小幅波动
+        kpiEls.forEach(function (el) {
+          const base = Number(el.dataset.base) || 0;
+          const next = Math.max(0, base * (0.97 + Math.random() * 0.06));
+          el.textContent = (el.dataset.prefix || '') +
+            Math.round(next).toLocaleString('zh-CN') +
+            (el.dataset.suffix || '');
+        });
+
+        // 订单趋势整体轻微波动
+        if (chartMap.orderChart) {
+          const option = chartMap.orderChart.getOption();
+          const data = option.series[0].data.map(function (v) {
+            return Math.max(20, Math.round(v * (0.94 + Math.random() * 0.12)));
+          });
+          chartMap.orderChart.setOption({ series: [{ data: data }] });
+        }
+
+        // 渠道销售微调
+        if (chartMap.channelChart) {
+          chartMap.channelChart.setOption({
+            series: [{
+              data: channelBase.map(function (v) {
+                return Math.round(v * (0.95 + Math.random() * 0.1));
+              })
+            }]
+          });
+        }
+
+        // 库存预警条
+        document.querySelectorAll('.stock-item').forEach(function (item) {
+          const bar = item.querySelector('.stock-bar span');
+          const head = item.querySelector('.stock-head b');
+          const current = parseFloat(bar.style.width) || 20;
+          const next = Math.min(60, Math.max(8, current + (Math.random() * 8 - 4)));
+          const state = next < 15 ? '紧缺' : (next < 25 ? '偏低' : '正常');
+
+          bar.style.width = Math.round(next) + '%';
+          head.textContent = Math.round(next) + '% · ' + state;
+          head.className = next < 15 ? '' : (next < 25 ? 'mid' : 'good');
+          bar.className = next < 15 ? '' : (next < 25 ? 'mid' : 'good');
+        });
+
+        stamp();
+      }, 10000);
+
+      stamp();
+    })();
   </script>
 </body>
 </html>

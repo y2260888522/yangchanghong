@@ -14,13 +14,41 @@
         linear-gradient(160deg, #f5f8ff 0%, #eef3fb 100%);
       min-height: 100vh;
       padding: 34px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    }
+    .back-home {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      transition: color 0.25s, border-color 0.25s, box-shadow 0.25s;
+      z-index: 5;
+    }
+    .back-home:hover {
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.16);
+    }
+    .scroll-tip {
+      display: none;
+      margin: 10px auto 0;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #94a3b8;
     }
     .page {
       width: 100%;
       max-width: 1220px;
+      min-width: 960px;
+      margin: 0 auto;
       background: #ffffff;
       border-radius: 22px;
       padding: 22px 22px 14px;
@@ -67,9 +95,16 @@
     @keyframes dashFlow {
       to { stroke-dashoffset: -140; }
     }
+
+    @media screen and (max-width: 1000px) {
+      body { padding: 24px 12px 30px; }
+      .scroll-tip { display: block; }
+    }
   </style>
 </head>
 <body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
   <div class="page">
     <div class="page-head">
       <div>
@@ -265,11 +300,18 @@
         <line x1="600" y1="457" x2="600" y2="475" stroke="#6366f1" stroke-width="2" marker-end="url(#arrowMain)"/>
       </g>
 
+      <!-- 检索请求（向下，从对话引擎到知识库） -->
+      <g>
+        <line class="feedback-line" x1="120" y1="458" x2="120" y2="480"
+              stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrowFeed)"/>
+        <text x="134" y="473" font-size="9" fill="#b45309">检索请求 · Query 下发</text>
+      </g>
+
       <!-- 知识回流（虚线，从知识库层回到对话引擎） -->
       <g>
         <line class="feedback-line" x1="1080" y1="482" x2="1080" y2="458"
               stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrowFeed)"/>
-        <text x="1066" y="473" text-anchor="end" font-size="9" fill="#b45309">知识召回 · RAG</text>
+        <text x="1066" y="473" text-anchor="end" font-size="9" fill="#b45309">知识召回 · RAG 结果</text>
       </g>
 
       <!-- ================= 04 知识库与检索增强 ================= -->
@@ -414,9 +456,10 @@
         <line x1="440" y1="866" x2="480" y2="866" stroke="#0ea5e9" stroke-width="1.6" stroke-dasharray="7 7"/>
         <text x="490" y="870">数据回流</text>
 
-        <text x="1140" y="870" text-anchor="end" font-size="10.5" fill="#94a3b8">科研方向：RAG 检索增强 · 多轮对话 · 知识图谱推理 · 人机协同 · 18-3</text>
+        <text x="1140" y="870" text-anchor="end" font-size="10.5" fill="#94a3b8">杨长鉷 · 计算机 24002 班 · 24001010228 · 18-3</text>
       </g>
     </svg>
   </div>
+  <p class="scroll-tip">屏幕较窄时可左右滑动查看完整架构图</p>
 </body>
 </html>

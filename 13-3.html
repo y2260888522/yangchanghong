@@ -9,9 +9,15 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    html { background: #e9ebef; }
+
     body {
       font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       background: #f5f6f8;
+      max-width: 480px;               /* 桌面端按手机宽度居中显示 */
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0, 0, 0, .08);
       /* 给固定导航留出底部空间 */
       padding-bottom: calc(60px + env(safe-area-inset-bottom));
     }
@@ -29,6 +35,13 @@
       border-bottom: 1px solid #eee;
     }
     .topbar__brand { margin-right: auto; font-size: 17px; font-weight: 700; color: #ff5a3c; }
+    .topbar__back {
+      margin-right: 10px;
+      font-size: 20px;
+      line-height: 1;
+      color: #333;
+      text-decoration: none;
+    }
     .topbar__btn {
       position: relative;
       margin-left: 16px;
@@ -161,6 +174,14 @@
       line-height: 1.8;
     }
 
+    .sign {
+      padding: 6px 0 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #b0b5bd;
+      letter-spacing: 1px;
+    }
+
     /* ===== 下导航容器 ===== */
     .tabbar {
       position: fixed;       /* 固定效果：不随页面滚动 */
@@ -170,6 +191,8 @@
       z-index: 100;
       display: flex;         /* 自适应宽度的核心：flex 等分 */
       width: 100%;           /* 全屏宽度 */
+      max-width: 480px;      /* 与 body 同宽，桌面端居中 */
+      margin: 0 auto;
       background: #fff;
       border-top: 1px solid #e6e6e6;
       padding-bottom: env(safe-area-inset-bottom);
@@ -254,6 +277,7 @@
 
   <!-- ===== 顶部栏 ===== -->
   <header class="topbar">
+    <a class="topbar__back" href="./index.html" title="返回首页">‹</a>
     <span class="topbar__brand">yx商城</span>
     <a class="topbar__btn" href="javascript:;"><i class="iconfont icon-sousuo"></i></a>
     <a class="topbar__btn" href="javascript:;"><i class="iconfont icon-gengduo"></i><span class="dot"></span></a>
@@ -305,7 +329,7 @@
         </div>
       </div>
       <div class="goods__card">
-        <img src="拖拽色彩特效.jpg" alt="商品3">
+        <img src="绘制色卡效果.jpg" alt="商品3">
         <div class="goods__body">
           <div class="goods__name">创意色彩氛围灯</div>
           <div class="goods__meta">
@@ -352,6 +376,7 @@
     </section>
 
     <p class="tip">向下滚动，底部导航始终保持固定；<br>按住底部导航栏可上下拖动，双击灰色把手回到底部。</p>
+    <p class="sign">杨长鉷 · 计算机 24002 班 · 24001010228</p>
   </div>
 
   <!-- ===== 下导航（iconfont 字体图标） ===== -->

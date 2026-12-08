@@ -1,18 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>2-2 超链接与表格</title>
+    <style>
+        body {
+            margin: 20px;
+            line-height: 1.8;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+        }
+        .pic-link img {
+            height: 100px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table th,
+        table td {
+            border: 1px solid #999;
+            padding: 8px 24px;
+            text-align: center;
+        }
+        table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
-    <!--超链接-->
-    <a href="https://www.huanqiu.com">环球网</a>
-   
-    <!--4399小游戏链接-->
-    <a href="https://www.4399.com">4399小游戏</a>
-    
-    <img src="绘制色卡效果.jpg" title="seo用,搜索引擎优化">
+    <a href="./index.html" class="back-home">← 返回首页</a>
 
+    <h3><a href="https://www.huanqiu.com">环球网</a> 本地超链接，相对路径</h3>
+
+    <p>图片跳转链接（点击图片打开环球网）：</p>
+    <a class="pic-link" href="https://www.huanqiu.com" title="点击图片打开环球网">
+        <img src="绘制色卡效果.jpg" alt="绘制色卡效果">
+    </a>
+
+    <p><a href="https://www.4399.com">4399小游戏</a></p>
+
+    <hr>
+
+    <h3>大国重器信息表</h3>
+    <table>
+        <tr>
+            <th>重器名称</th>
+            <th>所属领域</th>
+            <th>核心价值</th>
+        </tr>
+        <tr>
+            <td>复兴号动车组</td>
+            <td>轨道交通</td>
+            <td>完全自主知识产权高速列车</td>
+        </tr>
+        <tr>
+            <td>福建舰</td>
+            <td>国防军工</td>
+            <td>国产电磁弹射航空母舰</td>
+        </tr>
+        <tr>
+            <td>嫦娥六号探测器</td>
+            <td>航天工程</td>
+            <td>月球背面无人采样返回</td>
+        </tr>
+    </table>
 </body>
 </html>

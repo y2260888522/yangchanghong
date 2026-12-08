@@ -7,29 +7,29 @@
     <style>
         /* ===== 1. 在 :root 上声明全局 CSS 变量 ===== */
         :root {
-            --wang_primary: #667eea;
-            --wang_accent: #f093fb;
-            --wang_bg: #f8f9ff;
+            --wang_primary: #2563eb;
+            --wang_accent: #14b8a6;
+            --wang_bg: #f5f8fc;
             --wang_card: #ffffff;
-            --wang_text: #2d3748;
+            --wang_text: #1e293b;
             --wang_radius: 12px;
             --wang_gap: 20px;
-            --wang_shadow: 0 4px 16px rgba(102, 126, 234, 0.15);
+            --wang_shadow: 0 4px 16px rgba(37, 99, 235, 0.12);
         }
 
         /* 通过切换 data-theme 覆盖变量，实现换肤 */
         body[data-theme="dark"] {
-            --wang_bg: #0f0f23;
-            --wang_card: #1a1a3e;
+            --wang_bg: #0f172a;
+            --wang_card: #1e293b;
             --wang_text: #e2e8f0;
-            --wang_primary: #818cf8;
-            --wang_accent: #c084fc;
-            --wang_shadow: 0 4px 24px rgba(129, 140, 248, 0.25);
+            --wang_primary: #60a5fa;
+            --wang_accent: #2dd4bf;
+            --wang_shadow: 0 4px 24px rgba(96, 165, 250, 0.18);
         }
         body[data-theme="green"] {
-            --wang_bg: #ecfdf5;
+            --wang_bg: #f0fdfa;
             --wang_card: #ffffff;
-            --wang_text: #065f46;
+            --wang_text: #064e3b;
             --wang_primary: #10b981;
             --wang_accent: #06b6d4;
         }
@@ -39,6 +39,24 @@
             padding: 0;
             box-sizing: border-box;
             font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #fff 0%, #ececec 100%);
         }
 
         /* 2. 元素只需引用变量，实现统一样式 */
@@ -60,6 +78,7 @@
         .wang_header h1 {
             color: var(--wang_primary);
             font-size: 32px;
+            letter-spacing: 2px;
         }
         .wang_header p {
             opacity: 0.75;
@@ -76,19 +95,30 @@
             transition: background 0.4s, border-radius 0.3s;
         }
         .wang_card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             color: var(--wang_primary);
             font-size: 20px;
             margin-bottom: 16px;
+        }
+        .wang_card h2::before {
+            content: "";
+            width: 4px;
+            height: 18px;
+            border-radius: 2px;
+            background: var(--wang_primary);
         }
         .wang_card p {
             margin-bottom: 12px;
         }
         code {
-            background: rgba(127, 127, 127, 0.15);
+            background: rgba(128, 128, 128, 0.16);
+            color: var(--wang_primary);
             padding: 2px 6px;
             border-radius: 4px;
             font-family: Consolas, monospace;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         /* 3. 按钮用变量控制颜色与圆角 */
@@ -106,6 +136,11 @@
         }
         .wang_btn:hover {
             transform: translateY(-2px);
+            opacity: 0.92;
+        }
+        .wang_btn_active {
+            outline: 2px solid var(--wang_primary);
+            outline-offset: 2px;
         }
         .wang_btn_accent {
             background: var(--wang_accent);
@@ -133,7 +168,7 @@
 
         /* 5. var() 回退值：未定义时使用第二个参数 */
         .wang_fallback {
-            background: var(--wang_not_defined, #9b59b6);
+            background: var(--wang_not_defined, #f97316);
             color: #fff;
             padding: 12px 18px;
             border-radius: var(--wang_radius);
@@ -167,10 +202,12 @@
     </style>
 </head>
 <body data-theme="light">
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
     <div class="wang_container">
         <header class="wang_header">
             <h1>CSS 变量（自定义属性）</h1>
-            <p>杨长鉷 · 使用 :root / var() 定义并复用样式</p>
+            <p>杨长鉷 · 计算机 24002 班 · 24001010228</p>
         </header>
 
         <section class="wang_card">
@@ -185,7 +222,7 @@
         <section class="wang_card">
             <h2>2. 一键换肤</h2>
             <p>切换 <code>body</code> 的 <code>data-theme</code>，覆盖变量即可整体换色。</p>
-            <button class="wang_btn" id="wang_theme_light">浅色主题</button>
+            <button class="wang_btn wang_btn_active" id="wang_theme_light">浅色主题</button>
             <button class="wang_btn" id="wang_theme_dark">深色主题</button>
             <button class="wang_btn wang_btn_accent" id="wang_theme_green">绿色主题</button>
         </section>
@@ -212,15 +249,23 @@
 
     <script>
         var wang_body = document.body;
+        var wang_theme_btns = document.querySelectorAll('.wang_btn[id^="wang_theme_"]');
+
+        function wang_set_theme(name) {
+            wang_body.setAttribute('data-theme', name);
+            wang_theme_btns.forEach(function (btn) {
+                btn.classList.toggle('wang_btn_active', btn.id === 'wang_theme_' + name);
+            });
+        }
 
         document.getElementById('wang_theme_light').addEventListener('click', function () {
-            wang_body.setAttribute('data-theme', 'light');
+            wang_set_theme('light');
         });
         document.getElementById('wang_theme_dark').addEventListener('click', function () {
-            wang_body.setAttribute('data-theme', 'dark');
+            wang_set_theme('dark');
         });
         document.getElementById('wang_theme_green').addEventListener('click', function () {
-            wang_body.setAttribute('data-theme', 'green');
+            wang_set_theme('green');
         });
 
         var wang_box = document.getElementById('wang_box');

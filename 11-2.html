@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-2 CSS3 3D 动画</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft Yahei", -apple-system, sans-serif;
+            background-color: #eef3f8;
+            color: #334155;
+            padding: 40px 16px 60px;
+            line-height: 1.7;
+        }
+        .card {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 40px 38px;
+            box-shadow: 0 6px 26px rgba(15, 40, 60, 0.08);
+        }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .back {
+            font-size: 13px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .back:hover {
+            text-decoration: underline;
+        }
+        .top .sign {
+            font-size: 11px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            color: #0f172a;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+        .intro {
+            font-size: 13px;
+            color: #64748b;
+            background: #f8fafc;
+            border-left: 3px solid #2563eb;
+            border-radius: 0 8px 8px 0;
+            padding: 12px 16px;
+            margin-bottom: 26px;
+        }
+        .intro b {
+            color: #2563eb;
+        }
+        .intro code,
+        .note code {
+            background: #f1f5f9;
+            color: #2563eb;
+            font-family: Consolas, monospace;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+        h2 {
+            font-size: 15px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 28px 0 14px;
+        }
+        h2::before {
+            content: "";
+            width: 3px;
+            height: 15px;
+            background: #2563eb;
+            border-radius: 2px;
+        }
+        .note {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        /* ===== 一、旋转立方体 ===== */
+        .cube-stage {
+            background: #0f172a;
+            border-radius: 12px;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 700px;
+            overflow: hidden;
+        }
+        .cube {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            transform-style: preserve-3d;
+            animation: spinCube 9s linear infinite;
+        }
+        .cube .face {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            background: rgba(59, 130, 246, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .cube .front  { transform: translateZ(65px); }
+        .cube .back   { transform: rotateY(180deg) translateZ(65px); }
+        .cube .left   { transform: rotateY(-90deg) translateZ(65px); }
+        .cube .right  { transform: rotateY(90deg) translateZ(65px); }
+        .cube .top-f  { transform: rotateX(90deg) translateZ(65px); }
+        .cube .bottom { transform: rotateX(-90deg) translateZ(65px); }
+
+        @keyframes spinCube {
+            from { transform: rotateX(-20deg) rotateY(0deg); }
+            to   { transform: rotateX(-20deg) rotateY(360deg); }
+        }
+
+        /* ===== 二、翻转卡片 ===== */
+        .flip-stage {
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        .flip {
+            width: 240px;
+            height: 140px;
+            perspective: 800px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease;
+        }
+        .flip:hover .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #fff;
+            backface-visibility: hidden;
+        }
+        .flip-front {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+        .flip-back {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            transform: rotateY(180deg);
+        }
+        .flip-face b {
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        .flip-face span {
+            font-size: 11px;
+            opacity: 0.85;
+            font-family: Consolas, monospace;
+        }
+
+        /* ===== 三、三个坐标轴对比 ===== */
+        .axis-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .axis-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px 10px;
+            text-align: center;
+        }
+        .axis-stage {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 500px;
+        }
+        .axis-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+        }
+        .axis-x .axis-box { animation: rotX 4s linear infinite; }
+        .axis-y .axis-box { animation: rotY 4s linear infinite; }
+        .axis-z .axis-box { animation: rotZ 4s linear infinite; }
+
+        @keyframes rotX {
+            to { transform: rotateX(360deg); }
+        }
+        @keyframes rotY {
+            to { transform: rotateY(360deg); }
+        }
+        @keyframes rotZ {
+            to { transform: rotateZ(360deg); }
+        }
+
+        .axis-item .label {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #0f172a;
+            font-family: Consolas, monospace;
+        }
+        .axis-item .desc {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .foot {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #eef2f6;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+
+        @media screen and (max-width: 640px) {
+            .card { padding: 24px 20px 28px; }
+            .axis-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="top">
+            <a href="./index.html" class="back">← 返回首页</a>
+            <span class="sign">CSS3 3D TRANSFORM</span>
+        </div>
+
+        <h1>CSS3 3D 动画</h1>
+        <p class="intro">
+            3D 动画的三个关键：<b>perspective</b> 提供近大远小的观察距离，
+            <code>transform-style: preserve-3d</code> 让子元素处在同一个 3D 空间里，
+            再用 <b>rotateX / rotateY / rotateZ</b> 改变朝向 —— 动画本身仍由 @keyframes 或 transition 驱动。
+        </p>
+
+        <h2>一、旋转的立方体（@keyframes）</h2>
+        <div class="cube-stage">
+            <div class="cube">
+                <div class="face front">前</div>
+                <div class="face back">后</div>
+                <div class="face left">左</div>
+                <div class="face right">右</div>
+                <div class="face top-f">上</div>
+                <div class="face bottom">下</div>
+            </div>
+        </div>
+        <p class="note">六个面用 <code>translateZ(65px)</code> 推到立方体表面，父元素同时做 X 轴和 Y 轴旋转，9 秒一圈无限循环。</p>
+
+        <h2>二、翻转卡片（transition + :hover）</h2>
+        <div class="flip-stage">
+            <div class="flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front">
+                        <b>正面 · 移到卡片上</b>
+                        <span>transform: rotateY(0)</span>
+                    </div>
+                    <div class="flip-face flip-back">
+                        <b>背面 · 翻转成功</b>
+                        <span>transform: rotateY(180deg)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="note">两面都设 <code>backface-visibility: hidden</code>，翻过去时背面才不会「穿透」显示；鼠标移开就翻转回来。</p>
+
+        <h2>三、三个坐标轴对比（rotateX / rotateY / rotateZ）</h2>
+        <div class="axis-grid">
+            <div class="axis-item axis-x">
+                <div class="axis-stage">
+                    <div class="axis-box"></div>
+                </div>
+                <div class="label">rotateX</div>
+                <div class="desc">绕水平轴翻转</div>
+            </div>
+            <div class="axis-item axis-y">
+                <div class="axis-stage">
+                    <div class="axis-box"></div>
+                </div>
+                <div class="label">rotateY</div>
+                <div class="desc">绕垂直轴旋转</div>
+            </div>
+            <div class="axis-item axis-z">
+                <div class="axis-stage">
+                    <div class="axis-box"></div>
+                </div>
+                <div class="label">rotateZ</div>
+                <div class="desc">在平面内自转</div>
+            </div>
+        </div>
+        <p class="note">三个动画时长都是 4 秒：前两个配合 perspective 有立体感，rotateZ 只是平面旋转，看起来和 2D 一样。</p>
+
+        <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228</p>
+    </div>
+</body>
+</html>

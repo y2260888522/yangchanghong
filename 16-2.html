@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16-2 JavaScript 对象与字符串</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      padding: 36px 16px 50px;
+      line-height: 1.7;
+    }
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+      border: 1px solid #bbb;
+      border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+    .back-home:hover { background: linear-gradient(180deg, #fff 0%, #ececec 100%); }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 34px 34px;
+      box-shadow: 0 6px 24px rgba(15, 40, 60, 0.07);
+    }
+
+    .head { text-align: center; margin-bottom: 22px; }
+    .head h1 { font-size: 23px; letter-spacing: 2px; margin-bottom: 6px; }
+    .head h1 span { color: #2563eb; }
+    .head p { font-size: 13px; color: #94a3b8; }
+
+    /* 顶部两个状态面板 */
+    .states {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .state-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .state-box h3 {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .state-box h3 code {
+      background: #e0edff;
+      color: #2563eb;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .state-box .hint {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-left: auto;
+      font-weight: normal;
+    }
+
+    .props { display: flex; flex-wrap: wrap; gap: 8px; }
+    .prop {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      background: #fff;
+      border: 1px solid #c7dbff;
+      border-radius: 8px;
+      padding: 5px 8px 5px 10px;
+    }
+    .prop b { color: #2563eb; font-weight: 600; }
+    .prop i { color: #0d9488; font-style: normal; }
+    .prop button {
+      border: none;
+      background: #eef4ff;
+      color: #2563eb;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .prop button:hover { background: #dbe7ff; }
+
+    .str-show {
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      color: #0d9488;
+      background: #fff;
+      border: 1px dashed #99f6e4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      word-break: break-all;
+    }
+
+    /* 章节 */
+    h2 {
+      font-size: 16px;
+      color: #0f172a;
+      margin: 28px 0 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .m {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .m-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .m-head code {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .m-head button {
+      margin-left: auto;
+      padding: 3px 12px;
+      font-size: 12px;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .m-head button:hover { background: #1d4ed8; }
+    .m .desc { font-size: 12px; color: #94a3b8; }
+    .m .code-line {
+      display: block;
+      margin: 6px 0;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #475569;
+    }
+    .m-res {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: Consolas, monospace;
+      word-break: break-all;
+    }
+    .m-res b { color: #0d9488; font-weight: 600; }
+
+    /* 写入表单 */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .form-row input {
+      width: 130px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: Consolas, monospace;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+    }
+    .form-row input:focus { border-color: #2563eb; }
+    .form-row button {
+      padding: 6px 14px;
+      font-size: 12px;
+      color: #fff;
+      background: #0d9488;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .form-row button:hover { background: #0f766e; }
+    .form-row button.ghost {
+      background: #fff;
+      color: #0d9488;
+      border: 1px solid #99f6e4;
+    }
+
+    .m.wide { grid-column: 1 / -1; }
+
+    .foot {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #eef2f6;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+    }
+
+    @media screen and (max-width: 680px) {
+      .card { padding: 22px 16px 26px; }
+      .states { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .head h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
+  <div class="card">
+    <div class="head">
+      <h1>对象 <span>&amp;</span> 字符串</h1>
+      <p>杨长鉷 · 计算机 24002 班 · 24001010228 ｜ 16-2 交互演示</p>
+    </div>
+
+    <!-- 实时状态 -->
+    <div class="states">
+      <div class="state-box">
+        <h3><code>person</code><span class="hint">点 × 可删除属性</span></h3>
+        <div class="props" id="props"></div>
+      </div>
+      <div class="state-box">
+        <h3><code>str</code></h3>
+        <div class="str-show" id="str-show"></div>
+      </div>
+    </div>
+
+    <h2>一、对象（Object）</h2>
+    <div class="grid">
+      <div class="m wide">
+        <div class="m-head">
+          <code>读 &amp; 写属性</code>
+          <button onclick="addOrUpdate()">添加 / 修改</button>
+        </div>
+        <p class="desc">填写属性名和属性值：已存在的属性会被修改，不存在的会新增</p>
+        <div class="form-row">
+          <input id="in-key" placeholder="属性名，如 age">
+          <input id="in-val" placeholder="属性值，如 21">
+          <button onclick="readName()" class="ghost">读取 name</button>
+        </div>
+        <p class="m-res" id="r-write">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>delete</code>
+          <button onclick="delByInput()">删除属性</button>
+        </div>
+        <p class="desc">用 delete 删除对象里的某个属性</p>
+        <div class="form-row">
+          <input id="in-del" placeholder="要删除的属性名">
+        </div>
+        <p class="m-res" id="r-del">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>Object.keys()</code>
+          <button onclick="showKeys()">列出所有键</button>
+        </div>
+        <p class="desc">返回对象所有属性名组成的数组</p>
+        <code class="code-line">Object.keys(person)</code>
+        <p class="m-res" id="r-keys">等待运行…</p>
+      </div>
+
+      <div class="m wide">
+        <div class="m-head">
+          <code>for...in</code>
+          <button onclick="loopObj()">遍历对象</button>
+        </div>
+        <p class="desc">依次取出每个属性名，再用对象[属性名]拿到对应的值</p>
+        <code class="code-line">for (var k in person) { ... }</code>
+        <p class="m-res" id="r-loop">等待运行…</p>
+      </div>
+    </div>
+
+    <h2>二、字符串（String）</h2>
+    <div class="grid">
+      <div class="m">
+        <div class="m-head">
+          <code>length</code>
+          <button onclick="strLength()">运行</button>
+        </div>
+        <p class="desc">获取字符串长度（空格也算一个字符）</p>
+        <code class="code-line">str.length</code>
+        <p class="m-res" id="r-length">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>charAt()</code>
+          <button onclick="strCharAt()">运行</button>
+        </div>
+        <p class="desc">取出指定下标的字符，下标从 0 开始</p>
+        <code class="code-line">str.charAt(4)</code>
+        <p class="m-res" id="r-charat">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>indexOf()</code>
+          <button onclick="strIndexOf()">运行</button>
+        </div>
+        <p class="desc">查找子串第一次出现的位置，找不到返回 -1</p>
+        <code class="code-line">str.indexOf("Java")</code>
+        <p class="m-res" id="r-indexof">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>includes()</code>
+          <button onclick="strIncludes()">运行</button>
+        </div>
+        <p class="desc">判断是否包含某个子串，返回 true / false</p>
+        <code class="code-line">str.includes("Script")</code>
+        <p class="m-res" id="r-includes">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>slice()</code>
+          <button onclick="strSlice()">运行</button>
+        </div>
+        <p class="desc">截取一段，含头不含尾，返回新字符串</p>
+        <code class="code-line">str.slice(0, 5)</code>
+        <p class="m-res" id="r-slice">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>toUpperCase()</code>
+          <button onclick="strUpper()">运行</button>
+        </div>
+        <p class="desc">转成大写（对应 toLowerCase 转小写）</p>
+        <code class="code-line">str.toUpperCase()</code>
+        <p class="m-res" id="r-upper">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>split()</code>
+          <button onclick="strSplit()">运行</button>
+        </div>
+        <p class="desc">按指定分隔符切成数组，split 与 join 互为反操作</p>
+        <code class="code-line">str.split(" ")</code>
+        <p class="m-res" id="r-split">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>trim()</code>
+          <button onclick="strTrim()">运行</button>
+        </div>
+        <p class="desc">去掉首尾空格，常用于处理用户输入</p>
+        <code class="code-line">"  Hello  ".trim()</code>
+        <p class="m-res" id="r-trim">等待运行…</p>
+      </div>
+    </div>
+
+    <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228</p>
+  </div>
+
+  <script>
+    var person = { name: "杨长鉷", age: 20, hobby: "摄影" };
+    var str = "Hello JavaScript";
+
+    function renderPerson() {
+      var html = '';
+      var keys = Object.keys(person);
+      if (!keys.length) {
+        html = '<span class="prop">空对象</span>';
+      } else {
+        keys.forEach(function (k) {
+          html += '<span class="prop">' + k + ': <i>' + person[k] + '</i>' +
+                  '<button onclick="delProp(\'' + k + '\')" title="删除该属性">×</button></span>';
+        });
+      }
+      document.getElementById('props').innerHTML = html;
+    }
+
+    function show(id, text) {
+      document.getElementById(id).innerHTML = text;
+    }
+
+    /* 对象：增改 */
+    function addOrUpdate() {
+      var k = document.getElementById('in-key').value.trim();
+      var v = document.getElementById('in-val').value.trim();
+      if (!k) { show('r-write', '请先填写属性名'); return; }
+      var existed = Object.prototype.hasOwnProperty.call(person, k);
+      person[k] = v;
+      renderPerson();
+      show('r-write', existed
+        ? '已修改属性：<b>' + k + ' = ' + v + '</b>'
+        : '已新增属性：<b>' + k + ' = ' + v + '</b>');
+    }
+
+    function readName() {
+      show('r-write', 'person.name = <b>' + person.name + '</b>');
+    }
+
+    /* 对象：删除 */
+    function delProp(k) {
+      delete person[k];
+      renderPerson();
+      show('r-del', '已删除属性：<b>' + k + '</b>');
+    }
+    function delByInput() {
+      var k = document.getElementById('in-del').value.trim();
+      if (!k) { show('r-del', '请先填写要删除的属性名'); return; }
+      if (!Object.prototype.hasOwnProperty.call(person, k)) {
+        show('r-del', '对象里没有属性 <b>' + k + '</b>');
+        return;
+      }
+      delete person[k];
+      renderPerson();
+      show('r-del', '已删除属性：<b>' + k + '</b>');
+    }
+
+    function showKeys() {
+      var keys = Object.keys(person);
+      show('r-keys', '返回：<b>[' + keys.join(', ') + ']</b>');
+    }
+
+    function loopObj() {
+      var parts = [];
+      for (var k in person) {
+        parts.push(k + ' = ' + person[k]);
+      }
+      show('r-loop', parts.length ? '<b>' + parts.join('；') + '</b>' : '对象为空，没有可遍历的属性');
+    }
+
+    /* 字符串 */
+    function strLength() { show('r-length', 'str.length = <b>' + str.length + '</b>'); }
+    function strCharAt() { show('r-charat', 'str.charAt(4) = <b>"' + str.charAt(4) + '"</b>'); }
+    function strIndexOf() { show('r-indexof', 'str.indexOf("Java") = <b>' + str.indexOf('Java') + '</b>'); }
+    function strIncludes() { show('r-includes', 'str.includes("Script") = <b>' + str.includes('Script') + '</b>'); }
+    function strSlice() { show('r-slice', 'str.slice(0, 5) = <b>"' + str.slice(0, 5) + '"</b>'); }
+    function strUpper() { show('r-upper', 'str.toUpperCase() = <b>"' + str.toUpperCase() + '"</b>'); }
+    function strSplit() { show('r-split', 'str.split(" ") = <b>[' + str.split(' ').map(function (s) { return '"' + s + '"'; }).join(', ') + ']</b>'); }
+    function strTrim() {
+      var raw = '  Hello  ';
+      show('r-trim', '原长度 ' + raw.length + ' → trim 后 <b>"' + raw.trim() + '"</b>，长度 ' + raw.trim().length);
+    }
+
+    renderPerson();
+    document.getElementById('str-show').textContent = 'str = "' + str + '"';
+  </script>
+</body>
+</html>

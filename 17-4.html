@@ -12,44 +12,63 @@
     }
     body {
       font-family: 'Microsoft YaHei', Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #f2f5f4;
+      color: #1f2937;
       min-height: 100vh;
-      padding: 40px 20px;
+      padding: 36px 20px 50px;
     }
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+      border: 1px solid #bbb;
+      border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+    .back-home:hover { background: linear-gradient(180deg, #fff 0%, #ececec 100%); }
+
     .container {
       max-width: 1000px;
       margin: 0 auto;
       background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(20, 60, 50, 0.07);
       overflow: hidden;
     }
     .header {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: #fff;
-      padding: 30px;
-      text-align: center;
+      background: #fff;
+      color: #123b33;
+      padding: 26px 30px 20px;
+      border-bottom: 1px solid #eef2f1;
     }
     .header h1 {
-      font-size: 2rem;
-      margin-bottom: 10px;
+      font-size: 1.7rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
     }
     .header p {
-      font-size: 1rem;
-      opacity: 0.9;
+      font-size: 0.88rem;
+      color: #7b8a87;
     }
     .content {
       padding: 30px;
     }
     .card {
-      background: #f8f9fa;
-      border-left: 5px solid #667eea;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
       border-radius: 12px;
       padding: 22px;
       margin-bottom: 22px;
     }
     .card h2 {
-      color: #667eea;
+      color: #2563eb;
       font-size: 1.2rem;
       margin-bottom: 6px;
     }
@@ -80,14 +99,14 @@
     select:focus,
     input:focus,
     textarea:focus {
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
     select {
       flex: 0 0 130px;
       cursor: pointer;
       font-weight: bold;
-      color: #667eea;
+      color: #2563eb;
     }
     .url-line input {
       flex: 1 1 320px;
@@ -105,7 +124,7 @@
       padding: 12px 30px;
       border: none;
       border-radius: 30px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #2563eb;
       color: #fff;
       font-size: 1rem;
       cursor: pointer;
@@ -113,7 +132,7 @@
     }
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(102, 126, 234, 0.35);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
     }
     .btn:disabled {
       opacity: 0.6;
@@ -157,9 +176,9 @@
       transition: all 0.2s;
     }
     .examples button:hover {
-      border-color: #667eea;
-      color: #667eea;
-      background: #faf5ff;
+      border-color: #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
     }
     .status-bar {
       padding: 12px 16px;
@@ -198,8 +217,8 @@
       margin: 18px 0 8px;
     }
     pre {
-      background: #2d3748;
-      color: #e2e8f0;
+      background: #16324f;
+      color: #dbeafe;
       padding: 18px;
       border-radius: 10px;
       font-family: 'Consolas', 'Monaco', monospace;
@@ -230,7 +249,7 @@
     }
     .row .key {
       flex: 0 0 200px;
-      color: #667eea;
+      color: #2563eb;
       font-family: 'Consolas', monospace;
     }
     .row .value {
@@ -261,7 +280,7 @@
       font-weight: bold;
       font-size: 0.78rem;
       color: #fff;
-      background: #667eea;
+      background: #2563eb;
     }
     .method-tag.post {
       background: #38a169;
@@ -304,10 +323,12 @@
   </style>
 </head>
 <body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
   <div class="container">
     <div class="header">
       <h1>远程数据接口测试工具</h1>
-      <p>支持 GET / POST / PUT / PATCH / DELETE，显示返回数据与错误提示</p>
+      <p>支持 GET / POST / PUT / PATCH / DELETE，显示返回数据与错误提示 ｜ 杨长鉷 · 计算机 24002 班 · 24001010228</p>
     </div>
     <div class="content">
       <div class="card">
@@ -357,7 +378,7 @@
         </ul>
       </div>
     </div>
-    <p class="footer">杨长鉷 · 高级网页设计 · 17-4</p>
+    <p class="footer">杨长鉷 · 计算机 24002 班 · 24001010228 · 17-4 接口测试</p>
   </div>
 
   <script>

@@ -14,6 +14,28 @@
       height: 100vh;
       cursor: pointer;
     }
+    .back-home {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(13, 23, 42, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      backdrop-filter: blur(8px);
+      color: rgba(226, 232, 240, 0.82);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      user-select: none;
+      transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
+      z-index: 5;
+    }
+    .back-home:hover {
+      color: #e0f2fe;
+      border-color: rgba(125, 211, 252, 0.65);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+    }
     .hint {
       position: fixed;
       left: 50%;
@@ -56,6 +78,7 @@
 </head>
 <body>
   <canvas id="stage"></canvas>
+  <a href="./index.html" class="back-home" id="backHome">← 返回首页</a>
   <div class="hint" id="hint">
     <span class="hint-dot"></span>
     <span id="hintText">点击画面 · 粒子聚合成姓名</span>
@@ -327,7 +350,7 @@
         ctx.fillStyle = '#94a3b8';
         ctx.font = '400 14px "Microsoft YaHei", Arial, sans-serif';
         ctx.letterSpacing = '2px';
-        ctx.fillText('高级网页设计 · CANVAS 粒子文字', W / 2, y + 30);
+        ctx.fillText('杨长鉷 · 计算机 24002 班 · 24001010228', W / 2, y + 30);
         ctx.restore();
       }
     }
@@ -382,6 +405,11 @@
         });
       }
     }
+
+    // 返回首页按钮不要触发「切换粒子模式」
+    document.getElementById('backHome').addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
 
     window.addEventListener('click', toggleMode);
     window.addEventListener('resize', resize);

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 层叠与继承</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+            background-color: #f4f6f8;
+            padding: 48px 20px;
+            min-height: 100vh;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+        }
+        .card {
+            max-width: 620px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(15, 40, 60, 0.08);
+        }
+        .card-head {
+            padding: 26px 36px 20px;
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            color: #fff;
+        }
+        .card-head .tag {
+            display: inline-block;
+            font-size: 12px;
+            padding: 2px 10px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 999px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .card-head h1 {
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+        .card-body {
+            padding: 26px 36px 30px;
+        }
+        .intro {
+            font-size: 13.5px;
+            color: #55606b;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .intro b {
+            color: #0f766e;
+        }
+        /* 优先级阶梯 */
+        .ladder {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .ladder .step {
+            flex: 1;
+            text-align: center;
+            padding: 12px 6px;
+            border-radius: 10px;
+            background: #f1f5f6;
+            border: 1px solid #dde5e7;
+        }
+        .ladder .step .lv {
+            font-size: 11px;
+            color: #7b8794;
+            margin-bottom: 4px;
+        }
+        .ladder .step .name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #134e4a;
+        }
+        .ladder .step.high {
+            background: #0f766e;
+            border-color: #0f766e;
+        }
+        .ladder .step.high .lv {
+            color: #9fd8d2;
+        }
+        .ladder .step.high .name {
+            color: #fff;
+        }
+        .ladder .arrow {
+            color: #9aa7b1;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        /* 演示区 */
+        .demo {
+            border: 1px solid #dde5e7;
+            border-left: 4px solid #14b8a6;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            background: #fbfdfd;
+        }
+        .demo .who {
+            font-size: 15px;
+            font-weight: 600;
+            color: #33414c;
+            margin-bottom: 8px;
+        }
+        .demo .who .code-num {
+            color: #d97706;
+            font-weight: 700;
+        }
+        .demo .hit {
+            font-size: 14px;
+            color: #55606b;
+            margin-bottom: 10px;
+        }
+        .demo .result {
+            font-size: 19px;
+            font-weight: 700;
+            color: #0f766e;
+            line-height: 1.6;
+        }
+        /* 规律列表 */
+        .rules {
+            list-style: none;
+        }
+        .rules li {
+            position: relative;
+            padding-left: 22px;
+            font-size: 13.5px;
+            color: #33414c;
+            line-height: 2;
+        }
+        .rules li::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 12px;
+            width: 6px;
+            height: 6px;
+            background: #14b8a6;
+            border-radius: 50%;
+        }
+        .rules b {
+            color: #0f766e;
+        }
+        .note {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed #dde5e7;
+            font-size: 13px;
+            color: #6b7780;
+            line-height: 2;
+        }
+        .note code {
+            background: #eef3f4;
+            color: #0f766e;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12px;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
+    <div class="card">
+        <div class="card-head">
+            <span class="tag">CSS 基础课</span>
+            <h1>层叠与继承</h1>
+        </div>
+
+        <div class="card-body">
+            <p class="intro">
+                同一个元素被多条规则命中时，浏览器按 <b>选择器优先级</b> 决定谁生效，这就是层叠；
+                而 <b>继承</b> 是指父元素的部分样式会自动传递给子元素。
+            </p>
+
+            <div class="ladder">
+                <div class="step high">
+                    <div class="lv">权重最高</div>
+                    <div class="name">ID 选择器</div>
+                </div>
+                <div class="arrow">&gt;</div>
+                <div class="step">
+                    <div class="lv">权重居中</div>
+                    <div class="name">类选择器</div>
+                </div>
+                <div class="arrow">&gt;</div>
+                <div class="step">
+                    <div class="lv">权重最低</div>
+                    <div class="name">标签选择器</div>
+                </div>
+            </div>
+
+            <div class="demo">
+                <p class="who"><span class="code-num">228</span> 杨长鉷</p>
+                <p class="hit">下面这行文字同时被标签选择器、类选择器和 ID 选择器命中。</p>
+                <p class="result">三条规则打架，最后 ID 选择器胜出。</p>
+            </div>
+
+            <ul class="rules">
+                <li><b>优先级：</b>ID 选择器 &gt; 类选择器 &gt; 标签选择器</li>
+                <li><b>层叠：</b>优先级相同时，写在后面的规则覆盖前面的规则</li>
+                <li><b>继承：</b>color、font-size、font-family 会沿着元素树向下传递</li>
+            </ul>
+
+            <p class="note">
+                父元素设置 <code>color: #0f766e</code> 和 <code>font-size: 20px</code> 后，
+                子元素默认继承这套样式；一旦子元素自己声明了同名属性，就以子元素自己的为准。
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -3,153 +3,274 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>18-7 Three.js 3D 图表</title>
+  <title>18-7 Three.js 3D 可视化</title>
   <script src="./cdn/three.min.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
       font-family: 'Microsoft YaHei', Arial, sans-serif;
       background:
-        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.16), transparent 45%),
-        radial-gradient(circle at 92% 100%, rgba(167, 139, 250, 0.18), transparent 46%),
-        #060b16;
+        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 92% 96%, rgba(167, 139, 250, 0.14), transparent 46%),
+        #080e1a;
+      color: #e2e8f0;
       min-height: 100vh;
-      padding: 34px 18px;
+      padding: 34px 18px 42px;
+    }
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(13, 23, 42, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      backdrop-filter: blur(8px);
+      color: rgba(226, 232, 240, 0.82);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
+      z-index: 5;
+    }
+    .back-home:hover {
+      color: #e0f2fe;
+      border-color: rgba(125, 211, 252, 0.65);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .page { max-width: 1180px; margin: 0 auto; }
+
+    .page-head { text-align: center; margin-bottom: 26px; }
+    .page-head .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 5px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+    .page-head h1 {
+      font-size: 30px;
+      letter-spacing: 4px;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+    }
+    .page-head h1 span { color: #38bdf8; }
+    .page-head p {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #7b8ba3;
+    }
+    .head-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .head-chips span {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #93a3b8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .card {
+      background: linear-gradient(180deg, #101a2e 0%, #0c1525 100%);
+      border: 1px solid rgba(93, 126, 189, 0.22);
+      border-radius: 16px;
+      padding: 18px 20px 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(2, 8, 23, 0.5);
+    }
+
+    .card-head {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
-    .page {
-      width: 100%;
-      max-width: 1220px;
-      background: #0a1020;
-      border: 1px solid rgba(125, 165, 255, 0.18);
-      border-radius: 22px;
-      box-shadow: 0 26px 70px rgba(2, 8, 23, 0.75), 0 0 40px rgba(56, 189, 248, 0.08);
-      padding: 26px;
-    }
-    .page-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid rgba(125, 165, 255, 0.16);
-    }
-    .page-head h1 { font-size: 25px; color: #f8fafc; letter-spacing: 1px; }
-    .page-head p { margin-top: 7px; font-size: 12.5px; color: #94a3b8; letter-spacing: 1.4px; }
-    .tag {
-      flex: none;
-      font-size: 12px;
-      color: #7dd3fc;
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      white-space: nowrap;
-    }
-    .charts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .card {
-      background: linear-gradient(180deg, rgba(20, 33, 56, 0.95), rgba(8, 16, 32, 0.95));
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      border-radius: 16px;
-      padding: 16px 16px 14px;
-      box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.05);
-    }
-    .card-title {
+    .card-head h2 {
       display: flex;
       align-items: center;
       gap: 9px;
-      margin: 0 4px 10px;
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 15px;
       color: #e2e8f0;
+      letter-spacing: 0.5px;
     }
-    .card-title i {
-      width: 8px; height: 8px; border-radius: 50%;
+    .card-head h2::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
       background: #38bdf8;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
     }
-    .card-title span { font-size: 10.5px; font-weight: 400; color: #7c8ba1; letter-spacing: 1px; }
-    .chart { width: 100%; height: 380px; position: relative; }
+    .card-head .en {
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      color: #64748b;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #7b8ba3;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .toolbar button {
+      padding: 5px 14px;
+      font-size: 12px;
+      border-radius: 999px;
+      color: #93a3b8;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toolbar button:hover { color: #e2e8f0; border-color: rgba(125, 211, 252, 0.5); }
+    .toolbar button.active {
+      color: #0b1220;
+      background: #38bdf8;
+      border-color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .chart { width: 100%; height: 400px; position: relative; }
+    .chart .hint {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #8a99ad;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      pointer-events: none;
+    }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 16px;
       justify-content: center;
-      padding-top: 6px;
-      color: #94a3b8;
+      padding-top: 8px;
+      color: #8a99ad;
       font-size: 11.5px;
     }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
     .legend b { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(125, 165, 255, 0.16);
-      font-size: 11.5px;
-      color: #64748b;
+
+    .charts-two {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
     }
+
+    .foot {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #5b6b82;
+    }
+
     .webgl-error {
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       display: none;
-      align-items: center; justify-content: center;
-      color: #fca5a5; font-size: 13px; text-align: center; padding: 20px;
+      align-items: center;
+      justify-content: center;
+      color: #fca5a5;
+      font-size: 13px;
+      text-align: center;
+      padding: 20px;
     }
-    @media (max-width: 860px) {
-      .charts { grid-template-columns: 1fr; }
-      .page { padding: 20px 16px; }
-      .chart { height: 330px; }
+
+    @media screen and (max-width: 940px) {
+      .charts-two { grid-template-columns: 1fr; }
+      .page-head h1 { font-size: 23px; letter-spacing: 2px; }
+      .chart { height: 360px; }
     }
   </style>
 </head>
 <body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
   <div class="page">
     <div class="page-head">
-      <div>
-        <h1>Three.js 3D 数据图表</h1>
-        <p>3D BAR CHART &amp; 3D DONUT CHART · 本地 three.min.js 渲染</p>
+      <div class="eyebrow">THREE.JS · 3D VISUALIZATION</div>
+      <h1>3D 数据<span>可视化</span></h1>
+      <p>立体柱状图 · 3D 环形图 · WEBGL 实时渲染 ｜ 杨长鉷 · 计算机 24002 班 · 24001010228</p>
+      <div class="head-chips">
+        <span>Three.js r128</span>
+        <span>WebGL</span>
+        <span>实时渲染</span>
       </div>
-      <div class="tag">18-7 · Three.js</div>
     </div>
 
-    <div class="charts">
-      <div class="card">
-        <div class="card-title"><i></i>2026 上半年销售额 <span>3D BAR CHART · 万元</span></div>
-        <div class="chart" id="barChart"></div>
-        <div class="legend">
-          <span><b style="background:#38bdf8"></b>1 - 3 月</span>
-          <span><b style="background:#a78bfa"></b>4 - 6 月</span>
-          <span>拖拽鼠标可旋转视角</span>
+    <div class="card">
+      <div class="card-head">
+        <h2>年度销售额 · 立体柱状图</h2>
+        <span class="en">3D BAR CHART</span>
+        <div class="toolbar">
+          <button class="set-btn active" data-set="quarter">4 季度</button>
+          <button class="set-btn" data-set="month">12 月份</button>
+          <button id="randomBtn">随机数据</button>
+          <button id="autoBtn" class="active">自动旋转</button>
         </div>
       </div>
+      <p class="card-desc">立方体柱状 · 发光材质 · 悬浮高亮 · 鼠标拖拽旋转、滚轮缩放</p>
+      <div class="chart" id="barChart">
+        <span class="hint">拖拽旋转 · 滚轮缩放</span>
+      </div>
+      <div class="legend">
+        <span><b style="background:#38bdf8"></b>柱体颜色由蓝到粉渐变</span>
+        <span><b style="background:#f472b6"></b>高度映射销售额</span>
+        <span>悬浮柱体查看高亮</span>
+      </div>
+    </div>
 
-      <div class="card">
-        <div class="card-title"><i style="background:#a78bfa;box-shadow:0 0 0 4px rgba(167,139,250,.18)"></i>商品品类销售占比 <span>3D DONUT CHART</span></div>
+    <div class="charts-two">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-head">
+          <h2>商品品类销售占比</h2>
+          <span class="en">3D DONUT CHART</span>
+        </div>
+        <p class="card-desc">扇形角度表示占比，厚度表示销量，整体缓慢自转</p>
         <div class="chart" id="donutChart"></div>
-        <div class="legend">
-          <span><b style="background:#38bdf8"></b>数码家电 31.6%</span>
-          <span><b style="background:#a78bfa"></b>服饰鞋包 23.3%</span>
-          <span><b style="background:#34d399"></b>美妆个护 19.5%</span>
-          <span><b style="background:#fbbf24"></b>食品生鲜 14.3%</span>
-          <span><b style="background:#f472b6"></b>家居日用 11.3%</span>
+      </div>
+
+      <div class="card" style="margin-bottom:0">
+        <div class="card-head">
+          <h2>数据说明</h2>
+          <span class="en">NOTE</span>
         </div>
+        <p class="card-desc">本页所有图形均由本地 three.min.js 实时计算生成，不使用任何图片素材。</p>
+        <ul style="list-style:none;font-size:12.5px;color:#8a99ad;line-height:2.1;padding:4px 4px 10px">
+          <li>· 柱体高度映射销售额，颜色沿月份渐变</li>
+          <li>· 柱顶数值标签由 Canvas 动态绘制为贴图</li>
+          <li>· 环形图用 ExtrudeGeometry 拉伸扇形</li>
+          <li>· 灯光由环境光 + 平行光 + 两盏点光组成</li>
+          <li>· 拖拽、缩放只改变相机，不重建几何体</li>
+        </ul>
       </div>
     </div>
 
-    <div class="footer">
-      <span>柱状图按月份映射高度，环形图按品类占比映射扇形角度与厚度。</span>
-      <span>Three.js r128 · WebGL · 18-7</span>
-    </div>
+    <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228 · 18-7 Three.js 3D 可视化 ｜ 数据为课堂演示用模拟数据</p>
   </div>
 
   <script>
@@ -159,7 +280,6 @@
       const fontSize = opt.fontSize || 46;
       const font = '600 ' + fontSize + 'px "Microsoft YaHei", Arial, sans-serif';
 
-      // 先测量文字宽度，再决定画布尺寸
       const probe = document.createElement('canvas').getContext('2d');
       probe.font = font;
       const textWidth = probe.measureText(text).width;
@@ -172,7 +292,6 @@
       canvas.height = height;
       const g = canvas.getContext('2d');
 
-      // 圆角底板
       const r = Math.min(height / 2, fontSize * 0.75);
       g.beginPath();
       g.moveTo(r, 0);
@@ -235,63 +354,23 @@
       scene.add(warm);
     }
 
-    function enableDragRotate(container, camera, target, radiusX, radiusZ, height) {
-      let dragging = false;
-      let lastX = 0;
-      let lastY = 0;
-      let yaw = 0;
-      let pitch = 0;
-
-      container.style.cursor = 'grab';
-
-      container.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        container.style.cursor = 'grabbing';
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        yaw += (e.clientX - lastX) * 0.004;
-        pitch = Math.max(-0.35, Math.min(0.55, pitch + (e.clientY - lastY) * 0.003));
-        lastX = e.clientX;
-        lastY = e.clientY;
-      });
-
-      window.addEventListener('pointerup', () => {
-        dragging = false;
-        container.style.cursor = 'grab';
-      });
-
-      return function (time) {
-        const auto = Math.sin(time * 0.18) * 0.08;
-        camera.position.x = Math.sin(0.6 + yaw + auto) * radiusX;
-        camera.position.z = Math.cos(0.6 + yaw + auto) * radiusZ;
-        camera.position.y = height + pitch * 4;
-        camera.lookAt(target.x, target.y, target.z);
-      };
-    }
-
     /* ---------------- 3D 柱状图 ---------------- */
     function buildBarChart() {
       const container = document.getElementById('barChart');
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(8, 6.5, 10);
       const renderer = createRenderer(container);
 
       addLights(scene);
 
-      // 底座与网格
       const floor = new THREE.Mesh(
-        new THREE.BoxGeometry(9.4, 0.18, 3.8),
+        new THREE.BoxGeometry(9.4, 0.18, 4.6),
         new THREE.MeshStandardMaterial({ color: 0x0b1730, metalness: 0.55, roughness: 0.55 })
       );
       floor.position.y = -0.09;
       scene.add(floor);
 
-      const grid = new THREE.GridHelper(9.4, 9, 0x2c5a8a, 0x18324f);
+      const grid = new THREE.GridHelper(9.4, 12, 0x2c5a8a, 0x18324f);
       grid.position.y = 0.012;
       grid.material.transparent = true;
       grid.material.opacity = 0.55;
@@ -300,59 +379,172 @@
       const group = new THREE.Group();
       scene.add(group);
 
-      const months = ['1月', '2月', '3月', '4月', '5月', '6月'];
-      const values = [168, 192, 214, 186, 238, 276];
-      const maxValue = Math.max.apply(null, values);
-      const startColor = new THREE.Color(0x38bdf8);
-      const endColor = new THREE.Color(0xa78bfa);
+      const barMeshes = [];
+      let hovered = null;
 
-      months.forEach((month, i) => {
-        const h = 0.35 + (values[i] / maxValue) * 3.0;
-        const x = -2.75 + i * 1.1;
-        const color = new THREE.Color().copy(startColor).lerp(endColor, i / (months.length - 1));
+      function clearGroup() {
+        while (group.children.length) {
+          const child = group.children.pop();
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            if (child.material.map) child.material.map.dispose();
+            child.material.dispose();
+          }
+        }
+        barMeshes.length = 0;
+        hovered = null;
+      }
 
-        const material = new THREE.MeshStandardMaterial({
-          color: color,
-          metalness: 0.35,
-          roughness: 0.3,
-          emissive: new THREE.Color(color).multiplyScalar(0.18)
+      function buildBars(labels, values) {
+        clearGroup();
+
+        const many = labels.length > 6;
+        const spacing = many ? 0.76 : 1.85;
+        const barW = many ? 0.5 : 0.92;
+        const maxValue = Math.max.apply(null, values);
+        const startColor = new THREE.Color(0x38bdf8);
+        const endColor = new THREE.Color(0xf472b6);
+
+        const startX = -((labels.length - 1) * spacing) / 2;
+
+        labels.forEach(function (label, i) {
+          const h = 0.35 + (values[i] / maxValue) * 3.4;
+          const x = startX + i * spacing;
+          const color = new THREE.Color().copy(startColor).lerp(endColor, i / Math.max(1, labels.length - 1));
+
+          const material = new THREE.MeshStandardMaterial({
+            color: color,
+            metalness: 0.35,
+            roughness: 0.3,
+            emissive: new THREE.Color(color).multiplyScalar(0.18)
+          });
+
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(barW, h, barW), material);
+          bar.position.set(x, h / 2, 0);
+          bar.userData.baseEmissive = 0.18;
+          bar.userData.color = color;
+          group.add(bar);
+          barMeshes.push(bar);
+
+          const cap = new THREE.Mesh(
+            new THREE.BoxGeometry(barW + 0.05, 0.05, barW + 0.05),
+            new THREE.MeshStandardMaterial({
+              color: 0xffffff,
+              emissive: new THREE.Color(color),
+              emissiveIntensity: 0.55,
+              metalness: 0.4,
+              roughness: 0.25
+            })
+          );
+          cap.position.set(x, h + 0.02, 0);
+          group.add(cap);
+
+          const valueLabel = makeLabel(String(values[i]), {
+            worldHeight: many ? 0.26 : 0.32,
+            fontSize: 50,
+            color: '#e0f2fe'
+          });
+          valueLabel.position.set(x, h + (many ? 0.44 : 0.52), 0);
+          group.add(valueLabel);
+
+          const monthLabel = makeLabel(label, {
+            worldHeight: many ? 0.24 : 0.3,
+            fontSize: 46,
+            color: '#94a3b8',
+            bg: 'rgba(8, 17, 32, 0.5)',
+            border: 'rgba(148, 163, 184, 0.25)'
+          });
+          monthLabel.position.set(x, 0.06, 1.9);
+          group.add(monthLabel);
         });
+      }
 
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.72, h, 0.72), material);
-        bar.position.set(x, h / 2, 0);
-        group.add(bar);
+      const QUARTERS = ['第一季度', '第二季度', '第三季度', '第四季度'];
+      const QUARTER_VALUES = [574, 700, 841, 946];
+      const MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+      const MONTH_VALUES = [168, 192, 214, 186, 238, 276, 251, 288, 302, 276, 318, 352];
 
-        // 顶面高亮
-        const cap = new THREE.Mesh(
-          new THREE.BoxGeometry(0.76, 0.05, 0.76),
-          new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(color), emissiveIntensity: 0.55, metalness: 0.4, roughness: 0.25 })
-        );
-        cap.position.set(x, h + 0.02, 0);
-        group.add(cap);
+      let currentMode = 'quarter';
+      let currentValues = QUARTER_VALUES.slice();
 
-        // 数值标签
-        const valueLabel = makeLabel(String(values[i]), { worldHeight: 0.34, fontSize: 50, color: '#e0f2fe' });
-        valueLabel.position.set(x, h + 0.55, 0);
-        group.add(valueLabel);
+      function applyMode(mode) {
+        currentMode = mode;
+        if (mode === 'month') {
+          buildBars(MONTHS, currentValues.length === 12 ? currentValues : MONTH_VALUES.slice());
+          currentValues = (currentValues.length === 12 ? currentValues : MONTH_VALUES).slice();
+        } else {
+          buildBars(QUARTERS, QUARTER_VALUES);
+          currentValues = QUARTER_VALUES.slice();
+        }
+      }
 
-        // 月份标签
-        const monthLabel = makeLabel(month, { worldHeight: 0.3, fontSize: 46, color: '#94a3b8', bg: 'rgba(8, 17, 32, 0.5)', border: 'rgba(148, 163, 184, 0.25)' });
-        monthLabel.position.set(x, 0.06, 1.45);
-        group.add(monthLabel);
+      applyMode('quarter');
+
+      /* 相机交互：拖拽旋转 + 滚轮缩放 + 自动旋转 */
+      const state = { auto: true, zoom: 1 };
+      let yaw = 0.6;
+      let camY = 6.8;
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      container.style.cursor = 'grab';
+
+      container.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        container.style.cursor = 'grabbing';
       });
 
-      // 坐标参考线
-      const yAxis = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-3.55, 0.02, -1.35), new THREE.Vector3(-3.55, 4.1, -1.35)]),
-        new THREE.LineBasicMaterial({ color: 0x33557d, transparent: true, opacity: 0.7 })
-      );
-      scene.add(yAxis);
+      window.addEventListener('pointermove', function (e) {
+        if (dragging) {
+          yaw += (e.clientX - lastX) * 0.005;
+          camY = Math.max(3.4, Math.min(11, camY + (e.clientY - lastY) * 0.02));
+          lastX = e.clientX;
+          lastY = e.clientY;
+          return;
+        }
 
-      const rotate = enableDragRotate(container, camera, { x: 0, y: 1.7, z: 0 }, 8.6, 10.2, 6.6);
+        /* 悬浮高亮 */
+        const rect = container.getBoundingClientRect();
+        const ndcX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ndcY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        if (ndcX < -1 || ndcX > 1 || ndcY < -1 || ndcY > 1) return;
+
+        raycaster.setFromCamera({ x: ndcX, y: ndcY }, camera);
+        const hits = raycaster.intersectObjects(barMeshes, false);
+        const next = hits.length ? hits[0].object : null;
+
+        if (next !== hovered) {
+          if (hovered) {
+            hovered.material.emissiveIntensity = 1;
+            hovered.scale.set(1, 1, 1);
+          }
+          hovered = next;
+          if (hovered) {
+            hovered.material.emissiveIntensity = 1.6;
+            hovered.scale.set(1.06, 1.02, 1.06);
+          }
+        }
+      });
+
+      window.addEventListener('pointerup', function () {
+        dragging = false;
+        container.style.cursor = 'grab';
+      });
+
+      container.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        state.zoom = Math.max(0.62, Math.min(1.65, state.zoom * (1 + e.deltaY * 0.0008)));
+      }, { passive: false });
+
+      const raycaster = new THREE.Raycaster();
+      const target = new THREE.Vector3(0, 1.8, 0);
 
       function resize() {
         const w = container.clientWidth || 500;
-        const h = container.clientHeight || 380;
+        const h = container.clientHeight || 400;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -364,8 +556,19 @@
         scene: scene,
         camera: camera,
         renderer: renderer,
+        state: state,
+        applyMode: applyMode,
+        randomize: function () {
+          currentValues = currentValues.map(function () {
+            return Math.round(120 + Math.random() * 260);
+          });
+          buildBars(currentMode === 'month' ? MONTHS : QUARTERS, currentValues);
+        },
         update: function (time) {
-          rotate(time);
+          const angle = yaw + (state.auto ? time * 0.28 : 0);
+          const r = 9.2 * state.zoom;
+          camera.position.set(Math.sin(angle) * r, camY, Math.cos(angle) * r * 1.12);
+          camera.lookAt(target);
           renderer.render(scene, camera);
         }
       };
@@ -376,13 +579,12 @@
       const container = document.getElementById('donutChart');
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-      camera.position.set(0, 7, 8.2);
+      camera.position.set(0, 7.6, 8.6);
       camera.lookAt(0, 0.5, 0);
       const renderer = createRenderer(container);
 
       addLights(scene);
 
-      // 底盘
       const base = new THREE.Mesh(
         new THREE.CylinderGeometry(3.05, 3.05, 0.12, 96),
         new THREE.MeshStandardMaterial({ color: 0x0b1730, metalness: 0.6, roughness: 0.5 })
@@ -390,13 +592,13 @@
       base.position.y = -0.06;
       scene.add(base);
 
-      const bottleRing = new THREE.Mesh(
+      const outline = new THREE.Mesh(
         new THREE.TorusGeometry(3.0, 0.025, 12, 96),
         new THREE.MeshBasicMaterial({ color: 0x2f5f90, transparent: true, opacity: 0.7 })
       );
-      bottleRing.rotation.x = Math.PI / 2;
-      bottleRing.position.y = 0.02;
-      scene.add(bottleRing);
+      outline.rotation.x = Math.PI / 2;
+      outline.position.y = 0.02;
+      scene.add(outline);
 
       const group = new THREE.Group();
       scene.add(group);
@@ -445,11 +647,10 @@
         });
 
         const mesh = new THREE.Mesh(geometry, material);
-        mesh.rotation.x = -Math.PI / 2;   // 平铺到 XZ 平面，厚度沿 Y 轴
+        mesh.rotation.x = -Math.PI / 2;
         mesh.position.y = 0.02;
         group.add(mesh);
 
-        // 标签
         const mid = (a0 + a1) / 2;
         const percent = ((item.value / total) * 100).toFixed(1);
         const label = makeLabel(item.name + ' ' + percent + '%', {
@@ -465,7 +666,7 @@
 
       function resize() {
         const w = container.clientWidth || 500;
-        const h = container.clientHeight || 380;
+        const h = container.clientHeight || 400;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -500,6 +701,28 @@
         box.appendChild(tip);
       });
       console.error(err);
+    }
+
+    if (bar) {
+      document.querySelectorAll('.set-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.set-btn').forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          bar.applyMode(btn.dataset.set);
+        });
+      });
+
+      document.getElementById('randomBtn').addEventListener('click', function () {
+        bar.randomize();
+      });
+
+      const autoBtn = document.getElementById('autoBtn');
+      autoBtn.addEventListener('click', function () {
+        bar.state.auto = !bar.state.auto;
+        autoBtn.classList.toggle('active', bar.state.auto);
+      });
     }
 
     const clock = new THREE.Clock();

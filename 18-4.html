@@ -5,259 +5,503 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>18-4 ECharts 数据可视化</title>
   <script src="./cdn/echarts.min.js"></script>
+  <script src="./cdn/china-geo.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
       font-family: 'Microsoft YaHei', Arial, sans-serif;
       background:
-        radial-gradient(circle at 8% 0%, rgba(56, 189, 248, 0.18), transparent 40%),
-        radial-gradient(circle at 100% 100%, rgba(167, 139, 250, 0.18), transparent 42%),
-        linear-gradient(160deg, #f4f8ff 0%, #eef2fb 100%);
+        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 92% 96%, rgba(167, 139, 250, 0.14), transparent 46%),
+        #0a0f1c;
+      color: #e2e8f0;
       min-height: 100vh;
-      padding: 34px 18px;
+      padding: 34px 18px 44px;
+    }
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(13, 23, 42, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      backdrop-filter: blur(8px);
+      color: rgba(226, 232, 240, 0.82);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
+      z-index: 5;
+    }
+    .back-home:hover {
+      color: #e0f2fe;
+      border-color: rgba(125, 211, 252, 0.65);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .page { max-width: 1180px; margin: 0 auto; }
+
+    .page-head { text-align: center; margin-bottom: 26px; }
+    .page-head .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 5px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+    .page-head h1 {
+      font-size: 30px;
+      letter-spacing: 4px;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+    }
+    .page-head h1 span { color: #38bdf8; }
+    .page-head p {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #7b8ba3;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #101a2e 0%, #0c1525 100%);
+      border: 1px solid rgba(93, 126, 189, 0.22);
+      border-radius: 16px;
+      padding: 18px 20px 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(2, 8, 23, 0.5);
+    }
+
+    .card-head {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
-    .page {
-      width: 100%;
-      max-width: 1180px;
-      background: #ffffff;
-      border-radius: 22px;
-      box-shadow: 0 24px 60px rgba(30, 64, 175, 0.14), 0 2px 8px rgba(15, 23, 42, 0.05);
-      padding: 30px 30px 24px;
-    }
-    .page-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #e8effb;
-    }
-    .page-head h1 { font-size: 25px; color: #0f172a; letter-spacing: 1px; }
-    .page-head p { margin-top: 7px; font-size: 12.5px; color: #64748b; letter-spacing: 1.4px; }
-    .tag {
-      flex: none;
-      font-size: 12px;
-      color: #0369a1;
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      white-space: nowrap;
-    }
-    .charts {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-    }
-    .card {
-      background: linear-gradient(180deg, #fbfdff 0%, #f7faff 100%);
-      border: 1px solid #e3ecf9;
-      border-radius: 16px;
-      padding: 16px 16px 10px;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.07);
-    }
-    .card-title {
+    .card-head h2 {
       display: flex;
       align-items: center;
       gap: 9px;
-      margin: 0 4px 8px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #1e293b;
+      font-size: 15px;
+      color: #e2e8f0;
+      letter-spacing: 0.5px;
     }
-    .card-title i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+    .card-head h2::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
       background: #38bdf8;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
     }
-    .card-title span { font-size: 10.5px; font-weight: 400; color: #94a3b8; letter-spacing: 1px; }
-    .chart { width: 100%; height: 350px; }
-    .footer {
+    .card-head .en {
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      color: #64748b;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #7b8ba3;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar {
       display: flex;
-      justify-content: space-between;
-      gap: 14px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid #e8effb;
-      font-size: 11.5px;
-      color: #94a3b8;
+      margin-left: auto;
     }
-    .footer a { color: #0284c7; text-decoration: none; }
-    .footer a:hover { text-decoration: underline; }
-    @media (max-width: 880px) {
-      .charts { grid-template-columns: 1fr; }
-      .page { padding: 22px 18px 18px; }
-      .chart { height: 320px; }
+    .toolbar button {
+      padding: 5px 14px;
+      font-size: 12px;
+      border-radius: 999px;
+      color: #93a3b8;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toolbar button:hover { color: #e2e8f0; border-color: rgba(125, 211, 252, 0.5); }
+    .toolbar button.active {
+      color: #0b1220;
+      background: #38bdf8;
+      border-color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .chart-line { width: 100%; height: 420px; }
+    .chart-map { width: 100%; height: 400px; }
+    .chart-radar { width: 100%; height: 400px; }
+
+    .charts-two {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+
+    .foot {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #5b6b82;
+    }
+    .foot a { color: #38bdf8; text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+
+    @media screen and (max-width: 940px) {
+      .charts-two { grid-template-columns: 1fr; }
+      .page-head h1 { font-size: 23px; letter-spacing: 2px; }
+      .chart-line { height: 360px; }
+      .chart-map, .chart-radar { height: 340px; }
     }
   </style>
 </head>
 <body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
   <div class="page">
     <div class="page-head">
-      <div>
-        <h1>ECharts 电商数据可视化</h1>
-        <p>BAR CHART &amp; PIE CHART · 本地 CDN 引入 echarts.min.js</p>
-      </div>
-      <div class="tag">18-4 · ECharts</div>
+      <div class="eyebrow">ECHARTS · DATA VISUALIZATION</div>
+      <h1>数据<span>可视化</span>大屏</h1>
+      <p>折线趋势 · 中国地图 · 雷达对比 ｜ 杨长鉷 · 计算机 24002 班 · 24001010228</p>
     </div>
 
-    <div class="charts">
+    <div class="card">
+      <div class="card-head">
+        <h2>年度数据趋势</h2>
+        <span class="en">LINE CHART</span>
+        <div class="toolbar">
+          <button class="count-btn active" data-count="4">4 系列</button>
+          <button class="count-btn" data-count="6">6 系列</button>
+          <button class="count-btn" data-count="8">8 系列</button>
+          <button id="refreshBtn">刷新数据</button>
+        </div>
+      </div>
+      <p class="card-desc">多系列面积折线 · 渐变填充 · 底部滑条可缩放数据区间 · 鼠标悬停查看明细</p>
+      <div id="lineChart" class="chart-line"></div>
+    </div>
+
+    <div class="charts-two">
       <div class="card">
-        <div class="card-title"><i></i>月度销售额对比 <span>BAR CHART</span></div>
-        <div id="barChart" class="chart"></div>
+        <div class="card-head">
+          <h2>全国销售分布</h2>
+          <span class="en">CHINA MAP</span>
+        </div>
+        <p class="card-desc">本地点位数据 · 光点大小代表销售额 · 上海调拨线路动画</p>
+        <div id="mapChart" class="chart-map"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><i style="background:#a78bfa;box-shadow:0 0 0 4px rgba(167,139,250,.18)"></i>商品品类销售占比 <span>PIE CHART</span></div>
-        <div id="pieChart" class="chart"></div>
+        <div class="card-head">
+          <h2>平台能力对比</h2>
+          <span class="en">RADAR CHART</span>
+        </div>
+        <p class="card-desc">本期与上期六项指标对照，越靠外表示得分越高</p>
+        <div id="radarChart" class="chart-radar"></div>
       </div>
     </div>
 
-    <div class="footer">
-      <span>数据为课程演示示例，随机生成后固定展示。</span>
-      <span>参考示例代码与配置项：<a href="https://echarts.apache.org/examples/zh/index.html" target="_blank" rel="noopener">ECharts 官方示例</a></span>
-    </div>
+    <p class="foot">
+      杨长鉷 · 计算机 24002 班 · 24001010228 · 18-4 ECharts ｜ 数据为课堂演示用模拟数据 ｜
+      <a href="https://echarts.apache.org/examples/zh/index.html" target="_blank" rel="noopener">ECharts 官方示例</a>
+    </p>
   </div>
 
   <script>
-    const barChart = echarts.init(document.getElementById('barChart'));
-    const pieChart = echarts.init(document.getElementById('pieChart'));
+    var MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+    var COLORS = ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#f472b6', '#f97316', '#22d3ee', '#c084fc'];
+    var SERIES_DEFS = [
+      { name: '营收', base: 420, amp: 120 },
+      { name: '利润', base: 300, amp: 85 },
+      { name: '流量', base: 380, amp: 95 },
+      { name: '订单', base: 350, amp: 110 },
+      { name: '转化率', base: 260, amp: 70 },
+      { name: '客单价', base: 230, amp: 60 },
+      { name: '复购率', base: 200, amp: 55 },
+      { name: '退款率', base: 170, amp: 45 }
+    ];
 
-    /* ---------- 柱状图 ---------- */
-    const barOption = {
-      color: ['#38bdf8', '#a78bfa'],
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' },
-        backgroundColor: 'rgba(15, 23, 42, 0.88)',
-        borderWidth: 0,
-        textStyle: { color: '#e2e8f0', fontSize: 12 }
-      },
-      legend: {
-        top: 6,
-        right: 6,
-        itemWidth: 12,
-        itemHeight: 8,
-        textStyle: { color: '#64748b', fontSize: 11 }
-      },
-      grid: { left: 14, right: 16, top: 46, bottom: 10, containLabel: true },
-      xAxis: {
-        type: 'category',
-        data: ['1月', '2月', '3月', '4月', '5月', '6月'],
-        axisLine: { lineStyle: { color: '#cbd5e1' } },
+    // 用固定公式生成，保证 4/6/8 系列切换时同一系列数值不变
+    function buildData(def, index) {
+      var list = [];
+      for (var i = 0; i < 12; i++) {
+        list.push(Math.round(def.base + Math.sin((i + index * 1.7) * 0.8) * def.amp + index * 9));
+      }
+      return list;
+    }
+
+    var seriesData = SERIES_DEFS.map(function (def, index) {
+      return buildData(def, index);
+    });
+
+    var lineChart = echarts.init(document.getElementById('lineChart'));
+    var mapChart = echarts.init(document.getElementById('mapChart'));
+    var radarChart = echarts.init(document.getElementById('radarChart'));
+
+    function axisStyle() {
+      return {
+        axisLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.25)' } },
         axisTick: { show: false },
-        axisLabel: { color: '#64748b', fontSize: 11 }
-      },
-      yAxis: {
-        type: 'value',
-        name: '万元',
-        nameTextStyle: { color: '#94a3b8', fontSize: 10, padding: [0, 0, 0, 6] },
-        splitLine: { lineStyle: { color: '#e8effb', type: 'dashed' } },
-        axisLabel: { color: '#94a3b8', fontSize: 10 }
-      },
-      series: [
-        {
-          name: '2025 年',
-          type: 'bar',
-          barWidth: 16,
-          itemStyle: {
-            borderRadius: [6, 6, 0, 0],
-            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: '#38bdf8' },
-              { offset: 1, color: '#0ea5e9' }
-            ])
-          },
-          data: [168, 192, 214, 186, 238, 276],
-          emphasis: { itemStyle: { shadowBlur: 12, shadowColor: 'rgba(56,189,248,.45)' } }
-        },
-        {
-          name: '2026 年',
-          type: 'bar',
-          barWidth: 16,
-          itemStyle: {
-            borderRadius: [6, 6, 0, 0],
-            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: '#c4b5fd' },
-              { offset: 1, color: '#8b5cf6' }
-            ])
-          },
-          data: [196, 215, 248, 226, 268, 312],
-          emphasis: { itemStyle: { shadowBlur: 12, shadowColor: 'rgba(139,92,246,.45)' } }
-        }
-      ]
-    };
+        axisLabel: { color: '#8a99ad', fontSize: 11 }
+      };
+    }
 
-    /* ---------- 饼图（环形） ---------- */
-    const pieOption = {
-      color: ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#f472b6'],
+    function buildLineOption(count) {
+      var series = [];
+      for (var i = 0; i < count; i++) {
+        series.push({
+          name: SERIES_DEFS[i].name,
+          type: 'line',
+          smooth: true,
+          showSymbol: false,
+          lineStyle: { width: 2, color: COLORS[i] },
+          itemStyle: { color: COLORS[i] },
+          areaStyle: {
+            opacity: 0.9,
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: COLORS[i] + '55' },
+              { offset: 1, color: COLORS[i] + '00' }
+            ])
+          },
+          emphasis: { focus: 'series' },
+          data: seriesData[i]
+        });
+      }
+
+      return {
+        color: COLORS,
+        backgroundColor: 'transparent',
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: 'rgba(9, 16, 30, 0.92)',
+          borderColor: 'rgba(125, 211, 252, 0.3)',
+          textStyle: { color: '#dbe7f5', fontSize: 12 }
+        },
+        legend: {
+          top: 4,
+          right: 8,
+          itemWidth: 10,
+          itemHeight: 8,
+          textStyle: { color: '#8a99ad', fontSize: 11 }
+        },
+        grid: { left: 46, right: 22, top: 54, bottom: 58 },
+        xAxis: Object.assign({ type: 'category', boundaryGap: false, data: MONTHS }, axisStyle()),
+        yAxis: Object.assign({
+          type: 'value',
+          name: '单位：万元',
+          nameTextStyle: { color: '#64748b', fontSize: 10, padding: [0, 0, 6, -18] },
+          splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.12)', type: 'dashed' } }
+        }, axisStyle()),
+        dataZoom: [
+          { type: 'inside' },
+          {
+            type: 'slider',
+            height: 14,
+            bottom: 10,
+            borderColor: 'transparent',
+            backgroundColor: 'rgba(148, 163, 184, 0.10)',
+            fillerColor: 'rgba(56, 189, 248, 0.16)',
+            dataBackground: {
+              lineStyle: { color: 'rgba(56, 189, 248, 0.4)' },
+              areaStyle: { color: 'rgba(56, 189, 248, 0.12)' }
+            },
+            handleStyle: { color: '#38bdf8', borderColor: '#38bdf8' },
+            moveHandleStyle: { color: 'rgba(56, 189, 248, 0.5)' },
+            textStyle: { color: '#64748b', fontSize: 10 }
+          }
+        ],
+        series: series
+      };
+    }
+
+    var currentCount = 4;
+    lineChart.setOption(buildLineOption(currentCount));
+
+    document.querySelectorAll('.count-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.count-btn').forEach(function (b) {
+          b.classList.remove('active');
+        });
+        btn.classList.add('active');
+        currentCount = Number(btn.dataset.count);
+        lineChart.setOption(buildLineOption(currentCount), true);
+      });
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', function () {
+      seriesData = seriesData.map(function (list) {
+        return list.map(function (value) {
+          var next = Math.round(value * (0.88 + Math.random() * 0.24));
+          return Math.max(40, next);
+        });
+      });
+      lineChart.setOption(buildLineOption(currentCount), true);
+    });
+
+    /* ---------- 中国地图 ---------- */
+    echarts.registerMap('china', window.CHINA_GEO);
+
+    var CITIES = [
+      { name: '上海', value: [121.47, 31.23, 980] },
+      { name: '北京', value: [116.40, 39.90, 860] },
+      { name: '广州', value: [113.26, 23.13, 720] },
+      { name: '深圳', value: [114.06, 22.55, 690] },
+      { name: '成都', value: [104.07, 30.57, 540] },
+      { name: '杭州', value: [120.16, 30.27, 510] },
+      { name: '武汉', value: [114.31, 30.59, 430] },
+      { name: '西安', value: [108.95, 34.27, 360] },
+      { name: '沈阳', value: [123.43, 41.80, 280] },
+      { name: '乌鲁木齐', value: [87.62, 43.82, 160] }
+    ];
+
+    var LINES = CITIES.slice(1).map(function (city) {
+      return {
+        coords: [[121.47, 31.23], [city.value[0], city.value[1]]],
+        value: city.value[2]
+      };
+    });
+
+    mapChart.setOption({
+      backgroundColor: 'transparent',
       tooltip: {
         trigger: 'item',
-        formatter: '{b}：{c} 万元（{d}%）',
-        backgroundColor: 'rgba(15, 23, 42, 0.88)',
-        borderWidth: 0,
-        textStyle: { color: '#e2e8f0', fontSize: 12 }
+        backgroundColor: 'rgba(9, 16, 30, 0.92)',
+        borderColor: 'rgba(125, 211, 252, 0.3)',
+        textStyle: { color: '#dbe7f5', fontSize: 12 },
+        formatter: function (params) {
+          if (params.seriesType === 'effectScatter') {
+            return params.name + '<br>销售额：' + params.value[2] + ' 万元';
+          }
+          return params.name || '';
+        }
       },
-      legend: {
-        bottom: 2,
-        left: 'center',
-        itemWidth: 10,
-        itemHeight: 10,
-        itemGap: 14,
-        textStyle: { color: '#64748b', fontSize: 11 }
+      geo: {
+        map: 'china',
+        roam: true,
+        zoom: 1.18,
+        center: [104, 36],
+        itemStyle: {
+          areaColor: '#101a30',
+          borderColor: 'rgba(56, 189, 248, 0.28)',
+          borderWidth: 0.8
+        },
+        emphasis: {
+          itemStyle: { areaColor: '#16243f' },
+          label: { show: false }
+        },
+        select: { disabled: true }
       },
       series: [
         {
-          name: '品类销售占比',
-          type: 'pie',
-          radius: ['42%', '66%'],
-          center: ['50%', '46%'],
-          avoidLabelOverlap: true,
+          name: '调拨线路',
+          type: 'lines',
+          coordinateSystem: 'geo',
+          zlevel: 2,
+          effect: {
+            show: true,
+            period: 4,
+            trailLength: 0.2,
+            symbol: 'arrow',
+            symbolSize: 5,
+            color: '#a78bfa'
+          },
+          lineStyle: {
+            color: '#a78bfa',
+            width: 1,
+            opacity: 0.35,
+            curveness: 0.25
+          },
+          data: LINES
+        },
+        {
+          name: '城市销售',
+          type: 'effectScatter',
+          coordinateSystem: 'geo',
+          zlevel: 3,
+          rippleEffect: { brushType: 'stroke', scale: 3 },
+          symbolSize: function (val) {
+            return Math.max(7, val[2] / 70);
+          },
           itemStyle: {
-            borderColor: '#ffffff',
-            borderWidth: 3,
-            borderRadius: 6
+            color: '#38bdf8',
+            shadowBlur: 10,
+            shadowColor: 'rgba(56, 189, 248, 0.6)'
           },
           label: {
             show: true,
-            formatter: '{d}%',
-            color: '#475569',
-            fontSize: 11
+            position: 'right',
+            formatter: '{b}',
+            color: '#cbd5e1',
+            fontSize: 10
           },
-          labelLine: {
-            length: 12,
-            length2: 10,
-            lineStyle: { color: '#cbd5e1' }
-          },
-          emphasis: {
-            scaleSize: 8,
-            label: { fontSize: 13, fontWeight: 'bold', color: '#0f172a' },
-            itemStyle: { shadowBlur: 16, shadowColor: 'rgba(56,189,248,.35)' }
-          },
+          data: CITIES
+        }
+      ]
+    });
+
+    /* ---------- 雷达图 ---------- */
+    radarChart.setOption({
+      backgroundColor: 'transparent',
+      color: ['#38bdf8', '#a78bfa'],
+      tooltip: {
+        backgroundColor: 'rgba(9, 16, 30, 0.92)',
+        borderColor: 'rgba(125, 211, 252, 0.3)',
+        textStyle: { color: '#dbe7f5', fontSize: 12 }
+      },
+      legend: {
+        bottom: 6,
+        left: 'center',
+        itemWidth: 10,
+        itemHeight: 8,
+        textStyle: { color: '#8a99ad', fontSize: 11 }
+      },
+      radar: {
+        center: ['50%', '50%'],
+        radius: '62%',
+        indicator: [
+          { name: '商品丰富度', max: 100 },
+          { name: '物流速度', max: 100 },
+          { name: '性价比', max: 100 },
+          { name: '售后服务', max: 100 },
+          { name: '复购率', max: 100 },
+          { name: '好评率', max: 100 }
+        ],
+        axisName: { color: '#93a3b8', fontSize: 11 },
+        axisLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.2)' } },
+        splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.16)' } },
+        splitArea: {
+          areaStyle: { color: ['rgba(148, 163, 184, 0.03)', 'rgba(148, 163, 184, 0)'] }
+        }
+      },
+      series: [
+        {
+          type: 'radar',
+          symbolSize: 5,
           data: [
-            { value: 420, name: '数码家电' },
-            { value: 310, name: '服饰鞋包' },
-            { value: 260, name: '美妆个护' },
-            { value: 190, name: '食品生鲜' },
-            { value: 150, name: '家居日用' }
+            {
+              name: '本期',
+              value: [86, 78, 92, 74, 68, 88],
+              areaStyle: { opacity: 0.28 },
+              lineStyle: { width: 2 }
+            },
+            {
+              name: '上期',
+              value: [72, 70, 80, 66, 60, 76],
+              areaStyle: { opacity: 0.16 },
+              lineStyle: { width: 1.5, type: 'dashed' }
+            }
           ]
         }
       ]
-    };
+    });
 
-    barChart.setOption(barOption);
-    pieChart.setOption(pieOption);
-
-    /* ---------- 自适应 ---------- */
-    window.addEventListener('resize', () => {
-      barChart.resize();
-      pieChart.resize();
+    window.addEventListener('resize', function () {
+      lineChart.resize();
+      mapChart.resize();
+      radarChart.resize();
     });
   </script>
 </body>

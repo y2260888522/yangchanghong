@@ -1,24 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>2-1 HTML元素</title>
+    <style>
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            margin: 20px;
+            line-height: 1.8;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+        }
+        .name-box {
+            width: 240px;
+            height: 130px;
+            background-color: #2ecc40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .name-box span {
+            font-size: 64px;
+            letter-spacing: 2px;
+        }
+        .c1 { color: #4b3fd4; }
+        .c2 { color: #f5e400; }
+        .c3 { color: #ff2fd0; }
+    </style>
 </head>
 <body>
-    <h2>HTML元素:开始标签+结束标记</h2>
-    <h3>内容与样式想分离</h3>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
+    <h2>HTML元素: 开始标签+内容+结束标记</h2>
+    <h3>内容与样式相分离·语义性</h3>
+
     <h4>山居秋暝</h4>
     空山新雨后<br>
-    空气晚来秋<br>
-  <p>明月松间照</p>
-  <p>清泉石上流</p>
-  <ul>
-    <li>东风</li>
-    <li>巨浪</li>
-  </ul>
-<div style="background-color:#cd125a;width: 1200px;height: 200px;">
+    天气晚来秋<br>
+    <p>明月松间照</p>
+    <p>清泉石上流</p>
 
+    <h3>93阅兵展示的武器列表</h3>
+    <ul>
+        <li>东风</li>
+        <li>长缨</li>
+        <li>鹰击</li>
+        <li>巨浪</li>
+        <li>霹雳</li>
+    </ul>
 
+    <p>名字</p>
+    <div class="name-box">
+        <span class="c1">杨</span><span class="c2">长</span><span class="c3">鉷</span>
+    </div>
 </body>
 </html>

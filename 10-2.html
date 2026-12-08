@@ -13,12 +13,30 @@
 
         body {
             font-family: 'Microsoft YaHei', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+        }
+
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #fff 0%, #ececec 100%);
         }
 
         .slideshow-container {
@@ -27,7 +45,7 @@
             background: white;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
         }
 
         .slideshow {
@@ -47,28 +65,21 @@
             animation: slideAnimation 12s infinite;
         }
 
-        .slide:nth-child(1) {
-            animation-delay: 0s;
-        }
+        .slide:nth-child(1) { animation-delay: 0s; }
+        .slide:nth-child(2) { animation-delay: 4s; }
+        .slide:nth-child(3) { animation-delay: 8s; }
 
-        .slide:nth-child(2) {
-            animation-delay: 4s;
-        }
-
-        .slide:nth-child(3) {
-            animation-delay: 8s;
-        }
-
+        /* 每张幻灯片显示约 4 秒，向左滑出 */
         @keyframes slideAnimation {
             0%, 25% {
                 opacity: 1;
                 transform: translateX(0);
-                z-index: 1;
+                z-index: 2;
             }
             33.33%, 91.67% {
                 opacity: 0;
                 transform: translateX(-100%);
-                z-index: 0;
+                z-index: 1;
             }
             100% {
                 opacity: 0;
@@ -81,7 +92,7 @@
             display: flex;
             flex-direction: column;
             height: 100%;
-            padding: 30px;
+            padding: 26px;
         }
 
         .slide-image {
@@ -90,7 +101,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            border-radius: 15px;
+            border-radius: 14px;
             background: #f5f5f5;
         }
 
@@ -98,101 +109,94 @@
             max-width: 100%;
             max-height: 100%;
             object-fit: cover;
+            border-radius: 14px;
             animation: imageZoom 12s infinite;
-            border-radius: 15px;
         }
 
         @keyframes imageZoom {
-            0%, 25% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
-            75%, 100% {
-                transform: scale(1);
-            }
+            0%, 25% { transform: scale(1); }
+            50%      { transform: scale(1.05); }
+            75%, 100%{ transform: scale(1); }
         }
 
         .slide-text {
             text-align: center;
-            padding: 25px 20px 15px;
+            padding: 20px 20px 30px;
             background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.95));
         }
 
         .slide-text h2 {
-            color: #333;
-            font-size: 28px;
+            color: #222;
+            font-size: 26px;
+            letter-spacing: 2px;
             margin-bottom: 8px;
             animation: textFadeIn 12s infinite;
         }
 
         .slide-text p {
-            color: #666;
-            font-size: 16px;
+            color: #777;
+            font-size: 14px;
             line-height: 1.6;
         }
 
         @keyframes textFadeIn {
-            0%, 5% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            10%, 25% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            30%, 100% {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
+            0%, 5%   { opacity: 0; transform: translateY(20px); }
+            10%, 25% { opacity: 1; transform: translateY(0); }
+            30%, 100%{ opacity: 0; transform: translateY(-20px); }
         }
 
+        /* 指示器：三个圆点依次高亮，和当前幻灯片同步 */
         .indicators {
             position: absolute;
-            bottom: 80px;
+            bottom: 100px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 12px;
+            gap: 10px;
             z-index: 10;
         }
 
         .indicator {
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.25);
+            opacity: 0.35;
+            animation: dotActive 12s infinite;
         }
 
-        .slide:nth-child(1) ~ .indicators .indicator:nth-child(1),
-        .slide:nth-child(2) ~ .indicators .indicator:nth-child(2),
-        .slide:nth-child(3) ~ .indicators .indicator:nth-child(3) {
-            background: white;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        .indicator:nth-child(1) { animation-delay: 0s; }
+        .indicator:nth-child(2) { animation-delay: 4s; }
+        .indicator:nth-child(3) { animation-delay: 8s; }
+
+        @keyframes dotActive {
+            0%, 33.3%  { opacity: 1; transform: scale(1.4); background: #1f2937; }
+            33.4%, 100%{ opacity: 0.35; transform: scale(1); background: rgba(0, 0, 0, 0.25); }
         }
 
         .author-info {
             text-align: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 18px 20px;
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
             color: white;
         }
 
         .author-info h3 {
-            font-size: 24px;
-            margin-bottom: 5px;
-            letter-spacing: 2px;
+            font-size: 20px;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
         }
 
         .author-info p {
-            font-size: 14px;
-            opacity: 0.9;
+            font-size: 13px;
+            opacity: 0.75;
+            letter-spacing: 1px;
         }
     </style>
 </head>
 <body>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
     <div class="slideshow-container">
         <div class="slideshow">
             <div class="slide">
@@ -240,7 +244,7 @@
 
         <div class="author-info">
             <h3>杨长鉷</h3>
-            <p>CSS Animation 幻灯片展示</p>
+            <p>计算机 24002 班 · 24001010228</p>
         </div>
     </div>
 </body>

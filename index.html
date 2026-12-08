@@ -5,70 +5,278 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>杨长鉷的《高级网页设计》课堂实践</title>
     <style>
+        :root {
+            --bg: #1a1d24;
+            --surface: #23262e;
+            --surface-2: #2a2e38;
+            --border: #2f333e;
+            --text: #e8eaee;
+            --text-sub: #8b8f9a;
+            --accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --accent-soft: linear-gradient(135deg, rgba(79,172,254,0.12) 0%, rgba(0,242,254,0.12) 100%);
+            --accent-text: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         body {
-            font-family: "Microsoft Yahei", sans-serif;
-            background-color: #f4f7fa;
-            padding: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 48px 20px;
+            min-height: 100vh;
         }
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
-            background: #ffffff;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
         }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 30px;
-            padding-bottom:15px;
-            border-bottom: 2px solid #3498db;
+        /* 顶部标题区 —— 渐变横幅 */
+        .hero {
+            padding: 44px 44px;
+            border-radius: 18px;
+            margin-bottom: 32px;
+            background: var(--accent);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
         }
-        .link-list{
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .hero h1 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero p {
+            font-size: 14px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            padding: 5px 12px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 999px;
+            font-size: 12px;
+            color: #fff;
+        }
+        /* 章节标题 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 16px;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        /* 链接卡片网格 */
+        .link-list {
             list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
         }
-        .link-list li{
-            margin:16px 0;
+        .link-list li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            transition: all 0.25s ease;
+            position: relative;
         }
-        .link-list a{
-            display:block;
-            padding:14px 20px;
-            background-color:#3498db;
-            color:#fff;
-            text-decoration:none;
-            border-radius:8px;
-            font-size:18px;
-            transition: background 0.3s;
+        .link-list li a::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
         }
-        .link-list a:hover{
-            background-color:#217dbb;
+        .link-list li a::after {
+            content: "›";
+            margin-left: auto;
+            color: var(--text-sub);
+            font-size: 18px;
+            transition: color 0.25s ease, transform 0.25s ease;
         }
-        .tip-box{
-            margin-top:40px;
-            padding:20px;
-            background:#ecf0f1;
-            border-left:5px solid #34495e;
-            border-radius:6px;
+        .link-list li a:hover {
+            background: var(--surface-2);
+            border-color: transparent;
+            background-clip: padding-box;
+            box-shadow: 0 0 0 1px transparent, 0 4px 20px rgba(79,172,254,0.12);
         }
-        .tip-box h3{
-            margin-bottom:12px;
-            color:#2c3e50;
+        .link-list li a:hover::after {
+            background: var(--accent-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transform: translateX(3px);
         }
-        .tip-box p{
-            line-height:1.7;
-            color:#444;
+        /* 主题作品入口 */
+        .feature-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            border-radius: 14px;
+            background: linear-gradient(120deg, rgba(79,172,254,0.12), rgba(0,242,254,0.07));
+            border: 1px solid rgba(79,172,254,0.35);
+            text-decoration: none;
+            color: var(--text);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .feature-card:hover {
+            border-color: rgba(79,172,254,0.7);
+            box-shadow: 0 8px 24px rgba(79,172,254,0.16);
+        }
+        .feature-card .fc-icon {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(79,172,254,0.18);
+            color: #4facfe;
+        }
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .feature-card p {
+            margin-top: 3px;
+            font-size: 12.5px;
+            color: var(--text-sub);
+        }
+        .feature-card .fc-go {
+            margin-left: auto;
+            font-size: 13px;
+            color: #4facfe;
+            white-space: nowrap;
+        }
+        /* 统计条 */
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            flex: 1;
+            background: var(--surface);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-card .num {
+            font-size: 22px;
+            font-weight: 600;
+            background: var(--accent-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+        .stat-card .label {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 6px;
+        }
+        /* 提示框 */
+        .tip-box {
+            margin-top: 32px;
+            padding: 22px 24px;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .tip-box h3 {
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--accent-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .tip-box p {
+            line-height: 1.8;
+            color: var(--text-sub);
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>杨长鉷的《高级网页设计》课堂实践</h1>
+        <div class="hero">
+            <h1>杨长鉷的《高级网页设计》课堂实践</h1>
+            <p>共 34 个练习页面 · 持续更新中</p>
+            <div class="hero-meta">
+                <span class="hero-badge">计算机 24002 班</span>
+                <span class="hero-badge">学号 24001010228</span>
+                <span class="hero-badge">2026 春季</span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card"><div class="num">34</div><div class="label">练习页面</div></div>
+            <div class="stat-card"><div class="num">18</div><div class="label">章节</div></div>
+            <div class="stat-card"><div class="num">HTML</div><div class="label">原生开发</div></div>
+        </div>
+
+        <a class="feature-card" href="./荒野求生科普网页/index.html">
+            <span class="fc-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                </svg>
+            </span>
+            <div>
+                <h3>荒野求生科普网页</h3>
+                <p>WILD SURVIVAL · 装备清单 / 生存三角 / 技能图谱 / 图文教程 / 急救速查</p>
+            </div>
+            <span class="fc-go">进入网站 ›</span>
+        </a>
+
+        <div class="section-title">全部练习页面</div>
         <ul class="link-list">
             <li><a href="./1.html">1.html 练习页面</a></li>
             <li><a href="./2-1.html">2-1.html 练习页面</a></li>
@@ -87,6 +295,8 @@
             <li><a href="./10-1 animation.html">10-1 animation动画.html 练习页面</a></li>
             <li><a href="./10-2.html">10-2 animation动画.html 练习页面</a></li>
             <li><a href="./10-3.html">10-3 animation动画.html 练习页面</a></li>
+            <li><a href="./11-1.html">11-1 Web 前端长度单位</a></li>
+            <li><a href="./11-2.html">11-2 CSS3 3D 动画</a></li>
             <li><a href="./11-3.html">11-3 animation动画.html 练习页面</a></li>
             <li><a href="./12-1.html">12-1 animation动画.html 练习页面</a></li>
             <li><a href="./13-1.html">13-1 animation动画.html 练习页面</a></li>
@@ -94,22 +304,27 @@
             <li><a href="./13-3.html">13-3 animation动画.html 练习页面</a></li>
             <li><a href="./14-1.html">14-1 animation动画.html 练习页面</a></li>
             <li><a href="./14-2.html">14-2 animation动画.html 练习页面</a></li>
-            <li><a href="./15-1.html">15-1 animation动画.html 练习页面</a></li>
-            <li><a href="./17-1.html">17-1 animation动画.html 练习页面</a></li>
-            <li><a href="./17-2.html">17-2 animation动画.html 练习页面</a></li>
-            <li><a href="./17-3.html">17-3 animation动画.html 练习页面</a></li>
-            <li><a href="./17-3-detail.html">17-3-detail.html 练习页面</a></li>
-            <li><a href="./17-4.html">17-4 远程数据接口测试.html 练习页面</a></li>
-            <li><a href="./17-5.html">17-5 JavaScript 两种定时器.html 练习页面</a></li>
+            <li><a href="./15-1.html">15-1 数 7 游戏</a></li>
+            <li><a href="./15-2.html">15-2 JavaScript 程序结构：条件与循环</a></li>
+            <li><a href="./16-1.html">16-1 JavaScript 数组方法</a></li>
+            <li><a href="./16-2.html">16-2 JavaScript 对象与字符串</a></li>
+            <li><a href="./16-3.html">16-3 侧边栏图标菜单</a></li>
+            <li><a href="./17-1.html">17-1 JSON 数据展示</a></li>
+            <li><a href="./17-2.html">17-2 fetch 远程数据</a></li>
+            <li><a href="./17-3.html">17-3 商品列表（fetch）</a></li>
+            <li><a href="./17-3-detail.html">17-3-detail 商品详情（URL 传参）</a></li>
+            <li><a href="./17-4.html">17-4 远程数据接口测试</a></li>
+            <li><a href="./17-5.html">17-5 JavaScript 两种定时器</a></li>
+            <li><a href="./17-6.html">17-6 Promise 流水线（race / all）</a></li>
             <li><a href="./18-1.html">18-1 练习页面</a></li>
             <li><a href="./18-2.html">18-2 练习页面</a></li>
             <li><a href="./18-3.html">18-3 练习页面</a></li>
             <li><a href="./18-4.html">18-4 练习页面</a></li>
-            <li><a href="./18-5.html">18-5 练习页面</a></li>
-            <li><a href="./18-6.html">18-6 练习页面</a></li>
+            <li><a href="./18-6.html">18-6 Mermaid 流程图与 ER 图</a></li>
             <li><a href="./18-7.html">18-7 练习页面</a></li>
             <li><a href="./18-8.html">18-8 练习页面</a></li>
         </ul>
+
         <div class="tip-box">
             <h3>页面创建提示词</h3>
             <p>创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为杨长鉷的《高级网页设计》课堂实践，美化页面，页面中包括本提示词。</p>

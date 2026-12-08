@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16-1 JavaScript 数组方法</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      padding: 36px 16px 50px;
+      line-height: 1.7;
+    }
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+      border: 1px solid #bbb;
+      border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+    .back-home:hover { background: linear-gradient(180deg, #fff 0%, #ececec 100%); }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 34px 34px;
+      box-shadow: 0 6px 24px rgba(15, 40, 60, 0.07);
+    }
+
+    .head { text-align: center; margin-bottom: 22px; }
+    .head h1 { font-size: 23px; letter-spacing: 2px; margin-bottom: 6px; }
+    .head p { font-size: 13px; color: #94a3b8; }
+
+    /* 当前数组面板 */
+    .panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px 18px;
+      margin-bottom: 24px;
+    }
+    .panel-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .panel-top code {
+      background: #e0edff;
+      color: #2563eb;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .state {
+      margin-left: auto;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .state.clean { background: #dcfce7; color: #15803d; }
+    .state.dirty { background: #fee2e2; color: #b91c1c; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      min-width: 50px;
+      padding: 6px 10px 4px;
+      text-align: center;
+      background: #eef4ff;
+      border: 1px solid #c7dbff;
+      border-radius: 10px;
+    }
+    .chip .v { display: block; font-size: 16px; font-weight: 700; color: #2563eb; }
+    .chip .i { display: block; font-size: 10px; color: #94a3b8; font-family: Consolas, monospace; }
+    .chip.empty { color: #94a3b8; font-size: 12px; }
+
+    .reset-btn {
+      margin-top: 14px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: #2563eb;
+      background: #fff;
+      border: 1px solid #c7dbff;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #eef4ff; }
+
+    /* 章节 */
+    h2 {
+      font-size: 16px;
+      color: #0f172a;
+      margin: 26px 0 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    h2 span { font-size: 11px; color: #94a3b8; font-weight: normal; margin-left: 8px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .m {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .m-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .m-head code {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .m-head button {
+      margin-left: auto;
+      padding: 3px 12px;
+      font-size: 12px;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .m-head button:hover { background: #1d4ed8; }
+    .m .desc { font-size: 12px; color: #94a3b8; }
+    .m .code-line {
+      display: block;
+      margin: 6px 0;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #475569;
+    }
+    .m-res {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: Consolas, monospace;
+      word-break: break-all;
+    }
+    .m-res b { color: #0d9488; font-weight: 600; }
+
+    .foot {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #eef2f6;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+    }
+
+    @media screen and (max-width: 680px) {
+      .card { padding: 22px 16px 26px; }
+      .grid { grid-template-columns: 1fr; }
+      .head h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
+  <div class="card">
+    <div class="head">
+      <h1>JavaScript 数组方法</h1>
+      <p>杨长鉷 · 计算机 24002 班 · 24001010228 ｜ 16-1 交互演示</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <span>当前数组</span>
+        <code>arr = [1, 2, 3, 4, 5]</code>
+        <span class="state clean" id="state">原数组未被修改</span>
+      </div>
+      <div class="chips" id="chips"></div>
+      <button class="reset-btn" onclick="resetArr()">重置为 [1, 2, 3, 4, 5]</button>
+    </div>
+
+    <h2>一、增删改元素 <span>会修改原数组</span></h2>
+    <div class="grid">
+      <div class="m">
+        <div class="m-head">
+          <code>push()</code>
+          <button onclick="doPush()">运行</button>
+        </div>
+        <p class="desc">在末尾追加元素，返回新长度</p>
+        <code class="code-line">arr.push(6)</code>
+        <p class="m-res" id="r-push">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>pop()</code>
+          <button onclick="doPop()">运行</button>
+        </div>
+        <p class="desc">删除最后一个元素，返回被删的值</p>
+        <code class="code-line">arr.pop()</code>
+        <p class="m-res" id="r-pop">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>unshift()</code>
+          <button onclick="doUnshift()">运行</button>
+        </div>
+        <p class="desc">在开头插入元素，返回新长度</p>
+        <code class="code-line">arr.unshift(0)</code>
+        <p class="m-res" id="r-unshift">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>shift()</code>
+          <button onclick="doShift()">运行</button>
+        </div>
+        <p class="desc">删除第一个元素，返回被删的值</p>
+        <code class="code-line">arr.shift()</code>
+        <p class="m-res" id="r-shift">等待运行…</p>
+      </div>
+
+      <div class="m" style="grid-column: 1 / -1;">
+        <div class="m-head">
+          <code>splice()</code>
+          <button onclick="doSplice()">运行</button>
+        </div>
+        <p class="desc">万能增删改：从指定位置删除若干个，再插入新元素，返回被删除的元素数组</p>
+        <code class="code-line">arr.splice(1, 2, 6, 7)</code>
+        <p class="m-res" id="r-splice">等待运行…</p>
+      </div>
+    </div>
+
+    <h2>二、查询与判断 <span>不修改原数组</span></h2>
+    <div class="grid">
+      <div class="m">
+        <div class="m-head">
+          <code>indexOf()</code>
+          <button onclick="doIndexOf()">运行</button>
+        </div>
+        <p class="desc">查找元素第一次出现的下标，找不到返回 -1</p>
+        <code class="code-line">arr.indexOf(3)</code>
+        <p class="m-res" id="r-indexof">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>includes()</code>
+          <button onclick="doIncludes()">运行</button>
+        </div>
+        <p class="desc">判断数组是否包含某个元素，返回 true / false</p>
+        <code class="code-line">arr.includes(4)</code>
+        <p class="m-res" id="r-includes">等待运行…</p>
+      </div>
+
+      <div class="m" style="grid-column: 1 / -1;">
+        <div class="m-head">
+          <code>find()</code>
+          <button onclick="doFind()">运行</button>
+        </div>
+        <p class="desc">返回第一个满足条件的元素，都不满足则返回 undefined</p>
+        <code class="code-line">arr.find(x =&gt; x &gt; 3)</code>
+        <p class="m-res" id="r-find">等待运行…</p>
+      </div>
+    </div>
+
+    <h2>三、转换与截取 <span>返回新值，原数组不变</span></h2>
+    <div class="grid">
+      <div class="m">
+        <div class="m-head">
+          <code>map()</code>
+          <button onclick="doMap()">运行</button>
+        </div>
+        <p class="desc">对每个元素处理后返回新数组</p>
+        <code class="code-line">arr.map(x =&gt; x * 2)</code>
+        <p class="m-res" id="r-map">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>filter()</code>
+          <button onclick="doFilter()">运行</button>
+        </div>
+        <p class="desc">筛选出满足条件的元素，返回新数组</p>
+        <code class="code-line">arr.filter(x =&gt; x % 2 === 1)</code>
+        <p class="m-res" id="r-filter">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>slice()</code>
+          <button onclick="doSlice()">运行</button>
+        </div>
+        <p class="desc">截取一段，含头不含尾，返回新数组</p>
+        <code class="code-line">arr.slice(1, 3)</code>
+        <p class="m-res" id="r-slice">等待运行…</p>
+      </div>
+
+      <div class="m">
+        <div class="m-head">
+          <code>join()</code>
+          <button onclick="doJoin()">运行</button>
+        </div>
+        <p class="desc">用指定符号把数组拼成字符串</p>
+        <code class="code-line">arr.join('-')</code>
+        <p class="m-res" id="r-join">等待运行…</p>
+      </div>
+    </div>
+
+    <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228</p>
+  </div>
+
+  <script>
+    var arr = [1, 2, 3, 4, 5];
+    var changed = false;
+
+    function render() {
+      var html = '';
+      if (arr.length === 0) {
+        html = '<span class="chip empty">空数组</span>';
+      } else {
+        arr.forEach(function (v, i) {
+          html += '<div class="chip"><span class="v">' + v + '</span><span class="i">' + i + '</span></div>';
+        });
+      }
+      document.getElementById('chips').innerHTML = html;
+
+      var st = document.getElementById('state');
+      st.textContent = changed ? '已修改原数组' : '原数组未被修改';
+      st.className = 'state ' + (changed ? 'dirty' : 'clean');
+    }
+
+    function show(id, text) {
+      document.getElementById(id).innerHTML = text;
+    }
+
+    /* 一、增删改 */
+    function doPush() {
+      var r = arr.push(6);
+      changed = true; render();
+      show('r-push', '返回值：<b>' + r + '</b>（新长度）');
+    }
+    function doPop() {
+      if (!arr.length) { show('r-pop', '数组已空，无法 pop'); return; }
+      var r = arr.pop();
+      changed = true; render();
+      show('r-pop', '返回值：<b>' + r + '</b>（被删除的元素）');
+    }
+    function doUnshift() {
+      var r = arr.unshift(0);
+      changed = true; render();
+      show('r-unshift', '返回值：<b>' + r + '</b>（新长度）');
+    }
+    function doShift() {
+      if (!arr.length) { show('r-shift', '数组已空，无法 shift'); return; }
+      var r = arr.shift();
+      changed = true; render();
+      show('r-shift', '返回值：<b>' + r + '</b>（被删除的元素）');
+    }
+    function doSplice() {
+      var r = arr.splice(1, 2, 6, 7);
+      changed = true; render();
+      show('r-splice', '删除的部分：<b>[' + r.join(', ') + ']</b>，数组已变为 [' + arr.join(', ') + ']');
+    }
+
+    /* 二、查询 */
+    function doIndexOf() {
+      show('r-indexof', '返回值：<b>' + arr.indexOf(3) + '</b>');
+    }
+    function doIncludes() {
+      show('r-includes', '返回值：<b>' + arr.includes(4) + '</b>');
+    }
+    function doFind() {
+      var r = arr.find(function (x) { return x > 3; });
+      show('r-find', '返回值：<b>' + r + '</b>');
+    }
+
+    /* 三、转换 */
+    function doMap() {
+      var r = arr.map(function (x) { return x * 2; });
+      show('r-map', '新数组：<b>[' + r.join(', ') + ']</b>');
+    }
+    function doFilter() {
+      var r = arr.filter(function (x) { return x % 2 === 1; });
+      show('r-filter', '新数组：<b>[' + r.join(', ') + ']</b>');
+    }
+    function doSlice() {
+      var r = arr.slice(1, 3);
+      show('r-slice', '新数组：<b>[' + r.join(', ') + ']</b>');
+    }
+    function doJoin() {
+      show('r-join', '返回值：<b>' + arr.join('-') + '</b>');
+    }
+
+    function resetArr() {
+      arr = [1, 2, 3, 4, 5];
+      changed = false;
+      render();
+      var ids = ['push', 'pop', 'unshift', 'shift', 'splice', 'indexof', 'includes', 'find', 'map', 'filter', 'slice', 'join'];
+      ids.forEach(function (id) {
+        show('r-' + id, '等待运行…');
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

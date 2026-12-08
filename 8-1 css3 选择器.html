@@ -1,93 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>8-1 css3 选择器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            background-color: #f7f8fa;
+            padding: 40px 20px;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+        }
+        .main {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+        .box {
+            width: 150px;
+            height: 150px;
+            border: 1px solid #ccc;
+            margin: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            transition: all 0.6s;
+            position: relative;
+            background-color: #fff;
+            cursor: pointer;
+        }
+        /* 1. 首个子元素：放大字号 + 变红 */
+        .box:first-child:hover {
+            background: red;
+            color: #fff;
+            font-size: 90px;
+        }
+        /* 2. 第二个子元素：变成圆形 */
+        .box:nth-child(2):hover {
+            border-radius: 50%;
+            border-width: 10px;
+        }
+        /* 3. 第三个子元素：加阴影 */
+        .box:nth-child(3):hover {
+            box-shadow: 10px 10px 10px red;
+        }
+        /* 4. 文字阴影 */
+        .box:nth-of-type(4):hover {
+            text-shadow: 4px 10px 10px #ccc;
+        }
+        /* 5. 线性渐变 */
+        .box:nth-of-type(5):hover {
+            background: linear-gradient(#000, #ccc, #fff);
+        }
+        /* 6. 相邻兄弟选择器：默认就是径向渐变 */
+        .box:nth-of-type(5) + .box {
+            background: radial-gradient(#fff, #ccc, #000);
+        }
+        /* 7. 放大 */
+        .box:nth-of-type(7):hover {
+            transform: scale(1.5);
+        }
+        /* 8. 向左位移 */
+        .box:nth-of-type(8):hover {
+            transform: translateX(-150px);
+        }
+        /* 9. 旋转 */
+        .box:nth-of-type(9):hover {
+            transform: rotateZ(-180deg);
+        }
+        /* 10. 倾斜 + 下移 */
+        .box:nth-of-type(10):hover {
+            transform: skewX(20deg) translateY(50px);
+        }
+        /* 11. 倒数第二个：伪元素加星号 */
+        .box:nth-last-child(2):hover::before {
+            content: "*";
+            color: red;
+            position: absolute;
+            font-size: 60px;
+        }
+        /* 12. 最后一个：黑底 + 伪元素显示名字 */
+        .box:nth-child(12):hover {
+            background: #000;
+            border: 3px solid red;
+            color: transparent;
+        }
+        .box:nth-child(12):hover::after {
+            content: "杨长鉷";
+            color: #fff;
+            font-size: 16px;
+            position: absolute;
+        }
+        /* 所有 3 的倍数：悬停时红边框 */
+        .box:nth-child(3n):hover {
+            border: 3px solid red;
+        }
+        /* 偶数位悬停变淡 */
+        .box:nth-child(even):hover {
+            opacity: 0.85;
+        }
+    </style>
 </head>
-<style>
-    .main{
-        display:flex;
-        flex-wrap: wrap;
-        margin: 10px;
-    }
-    .box{
-        width: 150px;
-        height: 150px;
-        border: 1px solid #ccc;
-        margin: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 40px;
-        transition: all 0.6s;
-        box-sizing: border-box;
-        position: relative; /* 新增：伪元素定位基准 */
-    }
-    .box:first-child:hover{
-        background: red;
-        color: white;
-        font-size: 140px;
-    }
-    .box:nth-child(2):hover{
-        border-radius: 50%;
-        border-width: 10px;
-    }
-    .box:nth-child(3):hover{
-        box-shadow: 10px 10px 10px red;
-    }
-    .box:nth-of-type(4):hover{
-        text-shadow: 4px 10px 10px #ccc; /* 修改偏移，不再飞出 */
-    }
-    .box:nth-of-type(5):hover{
-        background: linear-gradient(#000,#ccc,#fff);
-    }
-    .box:nth-of-type(5)+.box{
-        background: radial-gradient(#fff,#ccc,#000);
-    }
-    .box:nth-of-type(7):hover{
-        transform: scale(1.5);
-    }
-    .box:nth-of-type(8):hover{
-        transform: translateX(-150px);
-    }
-    .box:nth-of-type(9):hover{
-        transform: rotateZ(-180deg);
-    }
-    .box:nth-of-type(10):hover{
-        transform: skewX(20deg) translateY(50px);
-    }
-    .box:nth-last-child(2):hover::before{
-        content: "*";
-        color: red;
-        position:absolute;
-        font-size:60px;
-    }
-    .box:nth-child(12):hover{
-        background: #000;
-        border: 3px solid red;
-        color: transparent;
-    }
-    .box:nth-child(12):hover::after{
-        content: "杨长鉷";
-        color: #fff;
-        font-size: 16px;
-        position: absolute;
-    }
-   
-    .box:nth-child(3n):hover{
-        border:3px solid red;
-    }
-    
-    .box:nth-child(odd){
-        cursor: pointer;
-    }
-
-    .box:nth-child(even):hover{
-        opacity:0.85;
-    }
-</style>
 <body>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
     <div class="main">
         <div class="box">1</div>
         <div class="box">2</div>

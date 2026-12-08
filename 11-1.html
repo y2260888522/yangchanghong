@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-1 Web 前端长度单位</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft Yahei", -apple-system, sans-serif;
+            background-color: #eef2f6;
+            color: #334155;
+            padding: 40px 16px 60px;
+            line-height: 1.7;
+        }
+        .card {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 40px 38px;
+            box-shadow: 0 6px 26px rgba(15, 40, 60, 0.08);
+        }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .back {
+            font-size: 13px;
+            color: #0d9488;
+            text-decoration: none;
+        }
+        .back:hover {
+            text-decoration: underline;
+        }
+        .top .sign {
+            font-size: 11px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            color: #0f172a;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+        .intro {
+            font-size: 13px;
+            color: #64748b;
+            background: #f8fafc;
+            border-left: 3px solid #14b8a6;
+            border-radius: 0 8px 8px 0;
+            padding: 12px 16px;
+            margin-bottom: 28px;
+        }
+        .intro b {
+            color: #0d9488;
+        }
+        /* 章节标题 */
+        h2 {
+            font-size: 15px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 26px 0 12px;
+        }
+        h2::before {
+            content: "";
+            width: 3px;
+            height: 15px;
+            background: #14b8a6;
+            border-radius: 2px;
+        }
+        /* 条形演示 */
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 9px 0;
+        }
+        .row .lb {
+            width: 76px;
+            flex-shrink: 0;
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: right;
+            font-family: Consolas, monospace;
+        }
+        .bar {
+            height: 16px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #5eead4, #14b8a6);
+        }
+        .note {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+        .note code,
+        .intro code {
+            background: #f1f5f9;
+            color: #0d9488;
+            font-family: Consolas, monospace;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+        /* 百分比演示框 */
+        .pct-box {
+            border: 1px dashed #7dd3fc;
+            background: #f0f9ff;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        /* em / rem 演示框 */
+        .em-box {
+            border: 1px dashed #fcd34d;
+            background: #fffbeb;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 16px;
+        }
+        .em-box .lv1 {
+            font-size: 1.5em;
+            color: #b45309;
+            margin-bottom: 8px;
+        }
+        .em-box .lv2 {
+            font-size: 1.5em;
+            color: #92400e;
+            background: rgba(251, 191, 36, 0.16);
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
+        .rem-box {
+            border: 1px dashed #c4b5fd;
+            background: #f5f3ff;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 16px;
+        }
+        .rem-box .lv1 {
+            font-size: 1.5rem;
+            color: #6d28d9;
+            margin-bottom: 8px;
+        }
+        .rem-box .lv2 {
+            font-size: 1.5rem;
+            color: #5b21b6;
+            background: rgba(139, 92, 246, 0.12);
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
+        /* 小结 */
+        .summary {
+            margin-top: 30px;
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 12px;
+        }
+        .summary th,
+        .summary td {
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        .summary th {
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        .summary td:nth-child(1) {
+            font-family: Consolas, monospace;
+            color: #0d9488;
+            width: 90px;
+        }
+        .foot {
+            margin-top: 26px;
+            padding-top: 16px;
+            border-top: 1px solid #eef2f6;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="top">
+            <a href="./index.html" class="back">← 返回首页</a>
+            <span class="sign">CSS LENGTH UNITS</span>
+        </div>
+
+        <h1>Web 前端长度单位</h1>
+        <p class="intro">
+            CSS 的长度单位分两大类：<b>绝对单位</b>（px 等，大小固定，不随环境变化）和
+            <b>相对单位</b>（%、em、rem、vw、vh 等，需要参照物，会随父元素、根字号或视口变化），
+            相对单位是响应式布局的基础。
+        </p>
+
+        <h2>一、px 绝对单位</h2>
+        <div class="row"><span class="lb">100px</span><span class="bar" style="width:100px;"></span></div>
+        <div class="row"><span class="lb">200px</span><span class="bar" style="width:200px;"></span></div>
+        <div class="row"><span class="lb">300px</span><span class="bar" style="width:300px;"></span></div>
+        <p class="note">1px 是屏幕上固定的小方块，不随窗口大小改变，是最常用的绝对单位。</p>
+
+        <h2>二、% 相对父元素</h2>
+        <div class="pct-box">
+            <div class="row"><span class="lb">width: 25%</span><span class="bar" style="width:25%;"></span></div>
+            <div class="row"><span class="lb">width: 50%</span><span class="bar" style="width:50%;"></span></div>
+            <div class="row"><span class="lb">width: 75%</span><span class="bar" style="width:75%;"></span></div>
+        </div>
+        <p class="note">百分比的参照物是父元素的宽度，父元素一变，子元素跟着变，常用于流式布局。</p>
+
+        <h2>三、em 相对当前字号</h2>
+        <div class="em-box">
+            <div class="lv1">第 1 层：font-size: 1.5em → 24px</div>
+            <div class="lv2">第 2 层：font-size: 1.5em → 36px（按父级字号继续放大）</div>
+        </div>
+        <p class="note"><code>em</code> 参照父元素的字号，层层嵌套会逐级累乘，容易越算越大。</p>
+
+        <h2>四、rem 相对根字号</h2>
+        <div class="rem-box">
+            <div class="lv1">第 1 层：font-size: 1.5rem → 24px</div>
+            <div class="lv2">第 2 层：font-size: 1.5rem → 24px（始终按根字号计算）</div>
+        </div>
+        <p class="note"><code>rem</code> 只认 <code>html</code> 根元素的字号，套多少层都不会变，最适合做整体缩放。</p>
+
+        <h2>五、vw / vh 相对视口</h2>
+        <div class="row"><span class="lb">10vw</span><span class="bar" style="width:10vw;"></span></div>
+        <div class="row"><span class="lb">25vw</span><span class="bar" style="width:25vw;"></span></div>
+        <div class="row"><span class="lb">40vw</span><span class="bar" style="width:40vw;"></span></div>
+        <p class="note"><code>vw</code> 是视口宽度的 1%，<code>vh</code> 是视口高度的 1%，拖动窗口宽度试试，条形会跟着伸缩。</p>
+
+        <table class="summary">
+            <tr>
+                <th>单位</th>
+                <th>参照物</th>
+                <th>典型用途</th>
+            </tr>
+            <tr>
+                <td>px</td>
+                <td>屏幕像素</td>
+                <td>边框、固定尺寸元素</td>
+            </tr>
+            <tr>
+                <td>%</td>
+                <td>父元素尺寸</td>
+                <td>流式布局宽度</td>
+            </tr>
+            <tr>
+                <td>em</td>
+                <td>父元素字号</td>
+                <td>局部文字缩放</td>
+            </tr>
+            <tr>
+                <td>rem</td>
+                <td>根元素字号</td>
+                <td>整站字号体系</td>
+            </tr>
+            <tr>
+                <td>vw / vh</td>
+                <td>视口宽 / 高</td>
+                <td>全屏区块、视口适配</td>
+            </tr>
+        </table>
+
+        <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228</p>
+    </div>
+</body>
+</html>

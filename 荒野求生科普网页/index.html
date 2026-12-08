@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="荒野求生科普 —— 极端环境下装备选择、生存技能与应急决策的野外手册。">
+  <meta name="author" content="高级网页设计Ⅰ · 网页元素设计">
+  <title>荒野求生科普手册 · Wild Survival Field Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/icon-compass.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ============ 顶部导航（元素③：导航） ============ -->
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="主导航">
+      <a class="nav-logo" href="#top">
+        <img class="nav-logo__mark" src="assets/images/icon-compass.svg" alt="指南针图标" width="26" height="26">
+        <span class="nav-logo__text">
+          <b class="nav-logo__title">WILD&nbsp;SURVIVAL</b>
+          <i class="nav-logo__sub">荒野求生科普手册</i>
+        </span>
+      </a>
+
+      <ul class="nav-menu">
+        <li class="nav-menu__item"><a class="nav-menu__link" href="#gear">装备清单</a></li>
+        <li class="nav-menu__item"><a class="nav-menu__link" href="#triangle">生存三角</a></li>
+        <li class="nav-menu__item"><a class="nav-menu__link" href="#skills">技能图谱</a></li>
+        <li class="nav-menu__item"><a class="nav-menu__link" href="#guides">图文教程</a></li>
+        <li class="nav-menu__item"><a class="nav-menu__link" href="#quickref">急救速查</a></li>
+        <li class="nav-menu__item"><a class="nav-menu__link" href="#about">关于本页</a></li>
+      </ul>
+
+      <a class="nav-cta" href="#quickref">
+        <img src="assets/images/icon-firstaid.svg" alt="" width="18" height="18" aria-hidden="true">
+        应急速查
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ Hero 首屏 ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__bg" src="assets/images/hero-wild.svg" alt="荒野山脊与落日松林的插画">
+      <div class="hero__veil"></div>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow">
+          <span class="dot"></span>FIELD GUIDE / Vol.07 · 极端环境生存条目
+        </p>
+        <h1 class="hero__title" id="hero-title">
+          荒野求生
+          <em class="hero__title-en">Survive First, Then Thrive</em>
+        </h1>
+        <p class="hero__lead">
+          在户外，绝大多数事故并非源于「环境太恶劣」，而是源于「决策太迟」。
+          这份手册把求生拆成可以被记住、被执行的动作：先停下来，再判断，最后才是动手。
+        </p>
+
+        <div class="hero__meta">
+          <div class="hero__stat">
+            <b class="hero__stat-num">3·3·3</b>
+            <span class="hero__stat-label">缺氧 3 分钟 / 失温 3 小时<br>缺水 3 天 / 断粮 3 周</span>
+          </div>
+          <div class="hero__stat">
+            <b class="hero__stat-num">STOP</b>
+            <span class="hero__stat-label">停止 · 思考 · 观察 · 计划<br>任何迷路后的第一动作</span>
+          </div>
+          <div class="hero__stat">
+            <b class="hero__stat-num">80%</b>
+            <span class="hero__stat-label">失温发生在 0–10℃<br>而非极寒地区</span>
+          </div>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn btn--fire" href="#gear">开始阅读</a>
+          <a class="btn btn--ghost" href="#triangle">先看生存三角</a>
+        </div>
+      </div>
+
+      <p class="hero__scroll">SCROLL</p>
+    </section>
+
+
+    <!-- ============ 元素②：左图右文 · 一左一右 ============ -->
+    <section class="section gear" id="gear" aria-labelledby="gear-title">
+      <div class="section__head">
+        <p class="section__index">01</p>
+        <div class="section__headtext">
+          <p class="section__eyebrow">装备清单 / GEAR</p>
+          <h2 class="section__title" id="gear-title">带对三件，胜过带满一包</h2>
+          <p class="section__desc">
+            背包重量每增加 1 公斤，行程中的能量消耗约上升 1%。真正该进包的不是「可能会用到」，而是「一旦缺了就无法挽回」。
+          </p>
+        </div>
+      </div>
+
+      <!-- 左图右文 第 1 组 -->
+      <article class="media-block">
+        <figure class="media-block__figure">
+          <img class="media-block__img" src="assets/images/gear-knife.svg" alt="生存刀示意图，全长约 240 毫米、刃长 100 毫米">
+          <figcaption class="media-block__caption">直柄全龙骨生存刀 · 刃长 100–120 mm · 全长 240 mm</figcaption>
+          <div class="media-block__badge">
+            <b>1</b>
+            <span>唯一不可替代<br>的功能性工具</span>
+          </div>
+        </figure>
+
+        <div class="media-block__body">
+          <p class="media-block__tag">TOOL / 切割与加工</p>
+          <h3 class="media-block__title">生存刀：把环境改造成可用的材料</h3>
+          <p class="media-block__text">
+            荒野中的绝大多数任务——削尖木桩、劈开干柴、割断绳索、修整庇护所枝干——都依赖一把可靠的全龙骨直柄刀。
+            折刀的结构强度取决于铰链，而铰链是整把刀最容易失效的部位；因此真正需要「撬、劈、凿」的场合，应当选择刀身贯穿手柄的固定刀。
+          </p>
+          <p class="media-block__text">
+            刀不是用来砍树的。在野外，砍伐应由折叠锯完成，刀负责的是精细加工与应急撬动。明确工具的分工，是减少受伤的第一步。
+          </p>
+
+          <ul class="check-list">
+            <li class="check-list__item">
+              <img src="assets/images/icon-knife.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>刀身贯穿手柄（full tang），避免铰链失效</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-leaf.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>高碳钢易磨但怕锈，不锈钢耐蚀但难磨，按环境取舍</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-fire.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>90° 刀背可在打火棒上刮出火星，是备用点火方案</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-clock.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>钝刀比快刀更容易割伤——随身携带小磨石</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 左图右文 第 2 组（左右互换） -->
+      <article class="media-block media-block--reverse">
+        <figure class="media-block__figure">
+          <img class="media-block__img" src="assets/images/gear-fire.svg" alt="石圈围合的火堆与三根交叉柴薪的示意图">
+          <figcaption class="media-block__caption">石圈火塘 · 三层柴薪 · 火种应保存在防水容器内</figcaption>
+          <div class="media-block__badge">
+            <b>2</b>
+            <span>取暖 / 净水 / 求救<br>三重功能</span>
+          </div>
+        </figure>
+
+        <div class="media-block__body">
+          <p class="media-block__tag">ENERGY / 热与光</p>
+          <h3 class="media-block__title">火：一次点火，解决三件事</h3>
+          <p class="media-block__text">
+            火堆在野外同时承担取暖、煮沸净水、发出求救信号三项任务，是所有装备中「性价比」最高的一项。
+            但火的难点从来不在点燃，而在准备：引火物、细枝、主干柴必须按三级分好，且要保证干燥。
+          </p>
+          <p class="media-block__text">
+            潮湿环境下，应把柴薪架离地面并用树皮遮盖；雨天生火时，优先寻找松树枯枝上的树脂芯、桦树皮内层等天然易燃物。
+          </p>
+
+          <ul class="check-list">
+            <li class="check-list__item">
+              <img src="assets/images/icon-fire.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>三种以上点火方式：打火棒、防风火柴、放大镜</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-water.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>煮沸 1 分钟即可杀灭病原体，高海拔需 3 分钟</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-signal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>三堆火呈三角排列，是国际通用求救信号</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-shelter.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>火堆距庇护所 2 米以上，且位于上风向</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 左图右文 第 3 组 -->
+      <article class="media-block">
+        <figure class="media-block__figure">
+          <img class="media-block__img" src="assets/images/gear-shelter.svg" alt="单坡式（Lean-to）庇护所结构示意图">
+          <figcaption class="media-block__caption">单坡式庇护所 · 主梁与地面约 30° 夹角 · 枝叶由下往上叠压</figcaption>
+          <div class="media-block__badge">
+            <b>3</b>
+            <span>防风比防雨<br>更优先</span>
+          </div>
+        </figure>
+
+        <div class="media-block__body">
+          <p class="media-block__tag">SHELTER / 遮蔽与保温</p>
+          <h3 class="media-block__title">庇护所：先把风挡住，再谈防水</h3>
+          <p class="media-block__text">
+            对流带走了身体大部分热量。相比漏雨，持续的气流才是失温的主因，因此庇护所的第一目标是「减小迎风面」，
+            第二目标才是「排走雨水」。单坡式结构用料最少、搭建最快，是应急场景下的首选。
+          </p>
+          <p class="media-block__text">
+            选址要避开落石区、干涸河床与兽径，并保持与水源 30 米以上的距离——既避免污染水源，也减少夜间动物接近的概率。
+          </p>
+
+          <ul class="check-list">
+            <li class="check-list__item">
+              <img src="assets/images/icon-shelter.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>背风、地势略高、地面平整，避开枯树下</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-leaf.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>枝叶自下而上叠瓦式铺设，雨水才能顺流而下</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-thermo.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>地面隔热层厚度应不低于 10 厘米，直接睡地会迅速失温</span>
+            </li>
+            <li class="check-list__item">
+              <img src="assets/images/icon-map.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>庇护所入口远离陡坡，保留至少两个撤离方向</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- ============ 元素①：上图下文 · 卡片组 ============ -->
+    <section class="section triangle" id="triangle" aria-labelledby="triangle-title">
+      <div class="section__head section__head--center">
+        <p class="section__index">02</p>
+        <div class="section__headtext">
+          <p class="section__eyebrow">生存三角 / THE SURVIVAL TRIAD</p>
+          <h2 class="section__title" id="triangle-title">水、温、信号：优先级决定生死</h2>
+          <p class="section__desc">
+            生存需求存在严格的时间顺序。先解决最紧迫的一项，再依次推进——顺序错了，做得再好也无意义。
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <!-- 卡片 1 -->
+        <article class="card">
+          <figure class="card__figure">
+            <img class="card__img" src="assets/images/card-water.svg" alt="滤水器与水滴示意图，标注 0.1 微米过滤精度">
+            <span class="card__num">01</span>
+          </figure>
+          <div class="card__body">
+            <p class="card__tag">WATER · 3 天</p>
+            <h3 class="card__title">净水：看不见的威胁最致命</h3>
+            <p class="card__text">
+              野外水源中的致病微生物远比化学污染更常见。0.1 微米级滤水器可拦截细菌与寄生虫，但无法拦截病毒；
+              因此在高风险区域，过滤之后仍应煮沸或使用化学药剂。
+            </p>
+            <ul class="card__facts">
+              <li>煮沸 1 分钟 = 最可靠的低技术方案</li>
+              <li>流动水优于静水，上游优于下游</li>
+              <li>每日最低需水量约 2–3 升</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 卡片 2 -->
+        <article class="card">
+          <figure class="card__figure">
+            <img class="card__img" src="assets/images/card-warm.svg" alt="三层穿衣法示意图：排汗层、保暖层、防护层">
+            <span class="card__num">02</span>
+          </figure>
+          <div class="card__body">
+            <p class="card__tag">WARMTH · 3 小时</p>
+            <h3 class="card__title">保温：三层穿衣法对抗失温</h3>
+            <p class="card__text">
+              失温的核心是「湿」与「风」。排汗层负责把汗导出体表，保暖层锁住静止空气，防护层阻挡风雨。
+              任何一层被浸湿，保温能力都会骤降，此时应立即更换而非硬扛。
+            </p>
+            <ul class="card__facts">
+              <li>持续发抖是失温的第一信号</li>
+              <li>棉质衣物吸水后几乎不保温，应避免</li>
+              <li>言语含糊、判断力下降已属中度失温</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 卡片 3 -->
+        <article class="card">
+          <figure class="card__figure">
+            <img class="card__img" src="assets/images/card-signal.svg" alt="三堆火与信号弧线的求救信号示意图">
+            <span class="card__num">03</span>
+          </figure>
+          <div class="card__body">
+            <p class="card__tag">SIGNAL · 黄金 72 小时</p>
+            <h3 class="card__title">求救：让搜救队先找到你</h3>
+            <p class="card__text">
+              搜救资源在最初的 72 小时内最密集。与其盲目移动，不如在开阔处建立高可见度的信号点，
+              并保证同一信号重复三次——三声哨、三道光、三堆火，是国际通行的求救语法。
+            </p>
+            <ul class="card__facts">
+              <li>地面 SOS 字符高度应不小于 3 米</li>
+              <li>哨声比呼喊更省力，传播距离更远</li>
+              <li>镜面反光在晴天的可见距离可达 10 公里</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ============ 元素③：列表 ============ -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="skills__layout">
+        <div class="skills__intro">
+          <p class="section__index">03</p>
+          <p class="section__eyebrow">技能图谱 / SKILL SET</p>
+          <h2 class="section__title" id="skills-title">把技能拆成可以练习的动作</h2>
+          <p class="skills__desc">
+            求生技能不是知识，而是肌肉记忆。下面六项覆盖了绝大多数户外困境，
+            每一项都可以在城市周边的公园里完成练习——练习成本越低，真遇到时越不容易失效。
+          </p>
+          <figure class="skills__figure">
+            <img class="skills__img" src="assets/images/list-mountain.svg" alt="等高线与行进路线示意图">
+            <figcaption class="skills__caption">读图与定位：等高线越密，坡度越陡</figcaption>
+          </figure>
+        </div>
+
+        <ol class="skill-list">
+          <li class="skill-list__item">
+            <span class="skill-list__num"></span>
+            <div class="skill-list__main">
+              <h3 class="skill-list__title">读图与定位</h3>
+              <p class="skill-list__text">用地图与指北针确定自身位置，掌握「扶手线 + 攻击点」的行进方法，避免直线穿越。</p>
+            </div>
+            <ul class="skill-list__tags">
+              <li class="skill-tag">地图</li>
+              <li class="skill-tag">指北针</li>
+              <li class="skill-tag">等高线</li>
+            </ul>
+          </li>
+
+          <li class="skill-list__item">
+            <span class="skill-list__num"></span>
+            <div class="skill-list__main">
+              <h3 class="skill-list__title">取火与控火</h3>
+              <p class="skill-list__text">从引火物准备到火塘搭建的完整流程，包含湿冷条件与无火柴条件下的两种备用方案。</p>
+            </div>
+            <ul class="skill-list__tags">
+              <li class="skill-tag">打火棒</li>
+              <li class="skill-tag">火塘</li>
+              <li class="skill-tag">引火物</li>
+            </ul>
+          </li>
+
+          <li class="skill-list__item">
+            <span class="skill-list__num"></span>
+            <div class="skill-list__main">
+              <h3 class="skill-list__title">净水与储水</h3>
+              <p class="skill-list__text">辨识可饮用与不可饮用水源，掌握过滤、煮沸、化学消毒三种方式的组合使用条件。</p>
+            </div>
+            <ul class="skill-list__tags">
+              <li class="skill-tag">过滤</li>
+              <li class="skill-tag">煮沸</li>
+              <li class="skill-tag">消毒</li>
+            </ul>
+          </li>
+
+          <li class="skill-list__item">
+            <span class="skill-list__num"></span>
+            <div class="skill-list__main">
+              <h3 class="skill-list__title">庇护所搭建</h3>
+              <p class="skill-list__text">单坡式、A 字型、雪洞三种结构的适用场景与用料估算，重点在于隔热层的厚度控制。</p>
+            </div>
+            <ul class="skill-list__tags">
+              <li class="skill-tag">单坡式</li>
+              <li class="skill-tag">隔热层</li>
+              <li class="skill-tag">选址</li>
+            </ul>
+          </li>
+
+          <li class="skill-list__item">
+            <span class="skill-list__num"></span>
+            <div class="skill-list__main">
+              <h3 class="skill-list__title">急救与失温处置</h3>
+              <p class="skill-list__text">止血、包扎、固定三大基础操作，以及失温与中暑两个方向相反的处置流程。</p>
+            </div>
+            <ul class="skill-list__tags">
+              <li class="skill-tag">止血</li>
+              <li class="skill-tag">固定</li>
+              <li class="skill-tag">复温</li>
+            </ul>
+          </li>
+
+          <li class="skill-list__item">
+            <span class="skill-list__num"></span>
+            <div class="skill-list__main">
+              <h3 class="skill-list__title">求救与信号传输</h3>
+              <p class="skill-list__text">学会在开阔地形布置高空可识别信号，并掌握无线电与哨语的通用呼叫节奏。</p>
+            </div>
+            <ul class="skill-list__tags">
+              <li class="skill-tag">哨语</li>
+              <li class="skill-tag">光信号</li>
+              <li class="skill-tag">SOS</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ============ 图文教程（CSS 实现 Tab） ============ -->
+    <section class="section guides" id="guides" aria-labelledby="guides-title">
+      <div class="section__head section__head--center">
+        <p class="section__index">04</p>
+        <div class="section__headtext">
+          <p class="section__eyebrow">图文教程 / STEP BY STEP</p>
+          <h2 class="section__title" id="guides-title">三个动作，从零到可用</h2>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <input class="tabs__radio" type="radio" name="guide" id="tab-1" checked>
+        <input class="tabs__radio" type="radio" name="guide" id="tab-2">
+        <input class="tabs__radio" type="radio" name="guide" id="tab-3">
+
+        <div class="tabs__bar" role="tablist" aria-label="图文教程切换">
+          <label class="tabs__btn" for="tab-1" role="tab">搭一个单坡庇护所</label>
+          <label class="tabs__btn" for="tab-2" role="tab">在雨中升起第一堆火</label>
+          <label class="tabs__btn" for="tab-3" role="tab">布置可被发现的信号</label>
+        </div>
+
+        <div class="tabs__panels">
+          <div class="tabs__panel tabs__panel--one" role="tabpanel" aria-label="搭一个单坡庇护所">
+            <ol class="step-list">
+              <li class="step-list__item">
+                <h3 class="step-list__title">选一根主梁</h3>
+                <p class="step-list__text">寻找长度约 2.5 米、碗口粗的倒木，一端架于树干或石台，另一端落地，与地面约成 30° 角。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">铺肋条</h3>
+                <p class="step-list__text">沿主梁两侧斜靠长度递减的枝条，间距约一掌宽，确保受力均匀而不塌陷。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">叠瓦式覆叶</h3>
+                <p class="step-list__text">从下往上层层叠压枝叶，每一层盖住上一层的根部，雨水才能顺坡流走而不是渗入。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">铺隔热层</h3>
+                <p class="step-list__text">地面铺设不小于 10 厘米的干叶、松针或蕨类，身体与地面之间必须有这一层空气隔热。</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="tabs__panel tabs__panel--two" role="tabpanel" aria-label="在雨中升起第一堆火">
+            <ol class="step-list">
+              <li class="step-list__item">
+                <h3 class="step-list__title">找到干燥芯</h3>
+                <p class="step-list__text">雨中最干的材料藏在直立枯枝的内部，或倒木的下侧。桦树皮内层、松脂木是最佳引火物。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">搭「火柴台」</h3>
+                <p class="step-list__text">用一块干树皮作底板，把引火物松散地架成小塔状，保证空气从下方进入。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">挡雨再点火</h3>
+                <p class="step-list__text">用身体或防水布挡住落雨方向，先点燃引火物，再逐级添加细枝，切忌一开始就压上粗柴。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">留火种</h3>
+                <p class="step-list__text">入睡前把炭火埋入灰烬，第二天清晨拨开灰层即可复燃，比重新取火省力得多。</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="tabs__panel tabs__panel--three" role="tabpanel" aria-label="布置可被发现的信号">
+            <ol class="step-list">
+              <li class="step-list__item">
+                <h3 class="step-list__title">选开阔地</h3>
+                <p class="step-list__text">优先选择林间空地、山脊、河滩等有高空视角的位置，让信号从上方可辨认。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">做高对比色块</h3>
+                <p class="step-list__text">用荧光布、橙色衣物铺成 3 米见方的色块，与背景形成强对比，比任何字符都容易被识别。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">重复三次</h3>
+                <p class="step-list__text">三堆烟柱、三声长哨、三次闪光——同一信号的重复三次即构成求救语义。</p>
+              </li>
+              <li class="step-list__item">
+                <h3 class="step-list__title">保持位置</h3>
+                <p class="step-list__text">布置完成后停留在可见区域，用哨声周期性呼叫。盲目移动会让搜救范围成倍扩大。</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 数据条 ============ -->
+    <section class="section stats" id="quickref" aria-labelledby="stats-title">
+      <div class="stats__inner">
+        <div class="stats__head">
+          <p class="section__eyebrow">快速参考 / QUICK REFERENCE</p>
+          <h2 class="section__title" id="stats-title">记住这四组数字</h2>
+        </div>
+
+        <div class="stats__grid">
+          <div class="stats__cell">
+            <b class="stats__num">3<small>min</small></b>
+            <span class="stats__label">缺氧耐受极限</span>
+            <p class="stats__text">气道完全阻塞后，脑组织在 3 分钟内开始不可逆损伤。这是所有优先级中最靠前的一项。</p>
+          </div>
+          <div class="stats__cell">
+            <b class="stats__num">30<small>min</small></b>
+            <span class="stats__label">化学消毒等待</span>
+            <p class="stats__text">化学消毒片投入后需等待 30 分钟再饮用，低温时需延长至 60 分钟或改用煮沸。</p>
+          </div>
+          <div class="stats__cell">
+            <b class="stats__num">10<small>cm</small></b>
+            <span class="stats__label">地面隔热层厚度</span>
+            <p class="stats__text">直接睡在地面时，身体热量会被迅速导走，隔热层是夜间保温中性价比最高的一步。</p>
+          </div>
+          <div class="stats__cell">
+            <b class="stats__num">72<small>h</small></b>
+            <span class="stats__label">搜救黄金窗口</span>
+            <p class="stats__text">搜救力量在最初的三天内最为密集，因此「留在原地、保持可见」通常优于自行突围。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer" id="about">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">WILD SURVIVAL</p>
+        <p class="site-footer__text">
+          荒野求生科普手册 · 本站为《高级网页设计Ⅰ》课程「网页元素设计」实验项目的三级项目成果，
+          内容用于科普演示，不构成专业救援指导。
+        </p>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__title">内容目录</h3>
+        <ul class="site-footer__links">
+          <li><a href="#gear">装备清单</a></li>
+          <li><a href="#triangle">生存三角</a></li>
+          <li><a href="#skills">技能图谱</a></li>
+          <li><a href="#guides">图文教程</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__title">技术说明</h3>
+        <ul class="site-footer__links">
+          <li>HTML5 语义化结构</li>
+          <li>Flexbox / Grid 布局</li>
+          <li>CSS 变量与响应式断点</li>
+          <li>纯 CSS 交互，无 JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__title">素材来源</h3>
+        <ul class="site-footer__links">
+          <li>矢量插画：项目内自绘 SVG</li>
+          <li>图标：线性图标自绘</li>
+          <li>字体：Noto Serif / Sans CJK</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© 2025 荒野求生科普手册 · 课程实验项目</p>
+      <p>高级网页设计Ⅰ · 网页元素设计</p>
+    </div>
+  </footer>
+
+</body>
+</html>

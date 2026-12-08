@@ -17,238 +17,193 @@
 
         body {
             min-height: 100vh;
+            font-family: "Microsoft Yahei", Arial, sans-serif;
             display: flex;
-            justify-content: center;
             align-items: center;
-            transition: background-color 0.5s ease;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            transition: background 0.5s ease;
             background-color: #f0f0f0;
         }
 
-        .container {
-            width: 90vw;
-            height: 90vh;
-            max-width: 1200px;
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
             border-radius: 20px;
-            padding: 3rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #fff 0%, #ececec 100%);
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1080px;
+            color: #fff;
             text-align: center;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            transition: all 0.5s ease;
+        }
+
+        /* 当前断点提示 */
+        .chip {
+            display: inline-block;
+            padding: 7px 18px;
+            margin-bottom: 22px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+        }
+        .chip span::before {
+            content: "—";
+            font-weight: 600;
         }
 
         h1 {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-            letter-spacing: 0.3rem;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 14px;
         }
 
-        .name {
-            font-size: 4rem;
-            font-weight: bold;
-            margin: 2rem 0;
-            color: white;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        p {
-            font-size: 1.25rem;
-            color: white;
+        .subtitle {
+            font-size: 0.95rem;
             line-height: 1.8;
-            max-width: 600px;
-            margin-bottom: 1rem;
+            opacity: 0.85;
+            margin: 0 auto 42px;
+            max-width: 560px;
         }
 
-        .info {
-            margin-top: 2rem;
-            padding: 1.5rem 2rem;
+        /* 卡片网格：不同断点自动换列 */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            text-align: left;
+        }
+
+        .card {
+            padding: 26px 24px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
             background: rgba(255, 255, 255, 0.2);
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
         }
 
-        .info p {
-            font-size: 1rem;
-            margin: 0.5rem 0;
+        .card .num {
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.65;
+            margin-bottom: 10px;
         }
 
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
+        .card h2 {
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
         }
 
-        /* 媒体查询 - 不同视口宽度的背景颜色和字体大小 */
-        
-        /* 超小屏幕 (手机) - 小于 480px */
+        .card p {
+            font-size: 0.82rem;
+            line-height: 1.9;
+            opacity: 0.8;
+        }
+
+        .sign {
+            margin-top: 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        /* ===== 媒体查询：切换背景、根字号、卡片列数与断点提示 ===== */
+
+        /* 手机 ≤ 480px */
         @media screen and (max-width: 480px) {
-            html {
-                font-size: 12px;
-            }
-            
-            body {
-                background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-            }
-            
-            .container {
-                width: 95vw;
-                height: 95vh;
-                padding: 2rem 1.5rem;
-            }
-            
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .name {
-                font-size: 2.5rem;
-            }
-            
-            p {
-                font-size: 1rem;
-            }
+            html { font-size: 12px; }
+            body { background: linear-gradient(160deg, #06b6d4 0%, #0891b2 100%); }
+            h1 { font-size: 2rem; letter-spacing: 2px; }
+            .cards { grid-template-columns: 1fr; }
+            .chip span::before { content: "手机 · ≤ 480px"; }
         }
 
-        /* 小屏幕 (大手机/小平板) - 481px 到 768px */
+        /* 小屏 481 ~ 768px */
         @media screen and (min-width: 481px) and (max-width: 768px) {
-            html {
-                font-size: 14px;
-            }
-            
-            body {
-                background: linear-gradient(135deg, #a55eea, #8854d0);
-            }
-            
-            .container {
-                padding: 2.5rem 2rem;
-            }
-            
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .name {
-                font-size: 3rem;
-            }
-            
-            p {
-                font-size: 1.125rem;
-            }
+            html { font-size: 14px; }
+            body { background: linear-gradient(160deg, #14b8a6 0%, #0d9488 100%); }
+            .cards { grid-template-columns: 1fr; }
+            .chip span::before { content: "小屏 · 481 ~ 768px"; }
         }
 
-        /* 中等屏幕 (平板) - 769px 到 1024px */
+        /* 平板 769 ~ 1024px */
         @media screen and (min-width: 769px) and (max-width: 1024px) {
-            html {
-                font-size: 16px;
-            }
-            
-            body {
-                background: linear-gradient(135deg, #4b7bec, #3867d6);
-            }
-            
-            .container {
-                padding: 3rem;
-            }
-            
-            h1 {
-                font-size: 2.75rem;
-            }
-            
-            .name {
-                font-size: 3.5rem;
-            }
+            html { font-size: 16px; }
+            body { background: linear-gradient(160deg, #10b981 0%, #059669 100%); }
+            .cards { grid-template-columns: repeat(2, 1fr); }
+            .chip span::before { content: "平板 · 769 ~ 1024px"; }
         }
 
-        /* 大屏幕 (桌面) - 1025px 到 1440px */
+        /* 桌面 1025 ~ 1440px */
         @media screen and (min-width: 1025px) and (max-width: 1440px) {
-            html {
-                font-size: 18px;
-            }
-            
-            body {
-                background: linear-gradient(135deg, #26de81, #20bf6b);
-            }
-            
-            h1 {
-                font-size: 3rem;
-            }
-            
-            .name {
-                font-size: 4rem;
-            }
+            html { font-size: 18px; }
+            body { background: linear-gradient(160deg, #f59e0b 0%, #d97706 100%); }
+            .cards { grid-template-columns: repeat(3, 1fr); }
+            .chip span::before { content: "桌面 · 1025 ~ 1440px"; }
         }
 
-        /* 超大屏幕 (大显示器) - 大于 1440px */
+        /* 大屏 ≥ 1441px */
         @media screen and (min-width: 1441px) {
-            html {
-                font-size: 20px;
-            }
-            
-            body {
-                background: linear-gradient(135deg, #fed330, #f7b731);
-            }
-            
-            .container {
-                max-width: 1400px;
-                padding: 4rem;
-            }
-            
-            h1 {
-                font-size: 3.5rem;
-            }
-            
-            .name {
-                font-size: 4.5rem;
-            }
-            
-            p {
-                font-size: 1.375rem;
-            }
-        }
-
-        /* 横屏模式优化 */
-        @media screen and (orientation: landscape) and (max-height: 500px) {
-            .container {
-                flex-direction: row;
-                gap: 3rem;
-                padding: 2rem 3rem;
-            }
-            
-            .text-content {
-                text-align: left;
-            }
+            html { font-size: 20px; }
+            body { background: linear-gradient(160deg, #475569 0%, #1e293b 100%); }
+            .cards { grid-template-columns: repeat(3, 1fr); }
+            .chip span::before { content: "大屏 · ≥ 1441px"; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="text-content">
-            <h1>响应式网页设计</h1>
-            <div class="name">杨长鉷</div>
-            <p>这是一个使用 CSS 媒体查询和 rem 单位实现的响应式页面</p>
-            <p>当您调整浏览器窗口大小时，背景颜色和文字大小会自动变化</p>
-            
-            <div class="info">
-                <p>📱 当前视口宽度会触发不同的样式</p>
-                <p>🎨 背景颜色随屏幕尺寸动态变化</p>
-                <p>📏 使用 rem 单位实现文字大小自适应</p>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
+    <div class="wrap">
+        <div class="chip">当前视口 · <span></span></div>
+
+        <h1>响应式布局实验室</h1>
+        <p class="subtitle">
+            缩放浏览器窗口，背景色、文字尺度和下面的卡片排列会一起变化，
+            这就是媒体查询在做的事。
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <div class="num">01</div>
+                <h2>媒体查询</h2>
+                <p>用 @media 针对不同视口宽度声明不同规则，宽度一变，样式立刻跟着切换。</p>
+            </div>
+            <div class="card">
+                <div class="num">02</div>
+                <h2>rem 尺寸</h2>
+                <p>根元素字号随断点调整，页面里所有 rem 单位同步缩放，不用逐个改文字大小。</p>
+            </div>
+            <div class="card">
+                <div class="num">03</div>
+                <h2>弹性网格</h2>
+                <p>卡片使用 grid 布局，宽屏三列、平板两列、手机一列，自动重排不挤版。</p>
             </div>
         </div>
-    </div>
 
-    <script>
-        window.addEventListener('resize', function() {
-            console.log('当前视口宽度:', window.innerWidth + 'px');
-            console.log('根元素字体大小:', getComputedStyle(document.documentElement).fontSize);
-        });
-    </script>
+        <p class="sign">杨长鉷 · 计算机 24002 班 · 24001010228</p>
+    </div>
 </body>
 </html>

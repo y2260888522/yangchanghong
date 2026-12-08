@@ -1,70 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>6-2 一左一右</title>
     <style>
-        /* 样式重置：只清除内外边距，不设置宽高为0 */
-        *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        .title{
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            background-color: #ffffff;
+            padding: 40px 50px;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+        }
+        /* 一左一右：左标题 + 右「更多」 */
+        .title {
             width: 500px;
             height: 33px;
             line-height: 33px;
-            padding: 10px;
-            padding-right: 30px;
-            margin: 50px;
+            padding: 0 15px;
+            margin-bottom: 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .title h2{
+        .title h2 {
             font-size: 14px;
-            color: blue;
+            color: #1540c8;
             font-weight: normal;
         }
-        .title a{
+        .title a {
             font-size: 12px;
-            color: #333;
+            color: #999;
             text-decoration: none;
         }
-        /* 三个标题栏分别设置边框 */
-        .title:nth-child(1){
-            border: 1px solid #131212 ;
+        .title a:hover {
+            color: #1540c8;
         }
-        .title:nth-child(2){
-            border-left:1px solid #abe13d;
-            border-right:1px solid #98167c;
+        /* 三条标题栏，分别演示不同方向的边框 */
+        .title:nth-of-type(1) {
+            border: 1px solid #333;
+        }
+        .title:nth-of-type(2) {
             border-top: 1px solid #4cb1e4;
+            border-left: 1px solid #abe13d;
+            border-right: 1px solid #98167c;
         }
-        .title:nth-child(3){
-            border-left:1px solid #9fd64e;
-            border-right:1px solid #df4848;
+        .title:nth-of-type(3) {
+            border-left: 1px solid #9fd64e;
+            border-right: 1px solid #df4848;
             border-bottom: 2px solid #2b9425;
-            position: relative;
-        }
-        .title:nth-child(3) a{
-            position: absolute;
-            right: 15px;
-            top: 0;
         }
     </style>
 </head>
 <body>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
     <div class="title">
-        <h2>ych的标题</h2>
+        <h2>杨长鉷的标题</h2>
         <a href="#">更多</a>
     </div>
+
     <div class="title">
-        <h2>第二个标题</h2>
+        <h2>杨长鉷的标题</h2>
         <a href="#">更多</a>
     </div>
+
     <div class="title">
-        <h2>第三个标题</h2>
+        <h2>杨长鉷的标题</h2>
         <a href="#">更多</a>
     </div>
 </body>

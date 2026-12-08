@@ -1,37 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>盒模型、框模型、box model</title>
     <style>
-        .a{
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            background-color: #f4f6f8;
+            padding: 40px 20px 60px;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+        }
+        .wrap {
+            max-width: 660px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 20px;
+            text-align: center;
+            color: #22303c;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #7b8794;
+            margin-bottom: 32px;
+        }
+        .item {
+            margin-bottom: 34px;
+        }
+        .a,
+        .b,
+        .c {
+            background-color: #ffffff;
+        }
+        .a {
             width: 500px;
             height: 500px;
+            background-color: #fdfefe;
             border: 2px dotted #039;
             padding: 70px 60px 50px 40px;
-            margin: 40px auto;
+            margin: 0 auto;
         }
-        .b{
+        .b {
             width: 500px;
             height: 300px;
             border: 2px dashed #232323;
-            
+            margin: 0 auto;
         }
         .c {
-        width: 500px;
-        height: 300px;
-        border: 2px solid hwb(64 29% 13%);
-        padding: 20px;
-         }
-
+            width: 500px;
+            height: 300px;
+            border: 2px solid #0f766e;
+            padding: 20px;
+            margin: 0 auto;
+        }
     </style>
 </head>
-
 <body>
-    <div class="a">228杨长鉷</div>
-    <div class="b">228杨长鉷</div>
-    <div class="c">228杨长鉷</div>
+    <a href="./index.html" class="back-home">← 返回首页</a>
 
+    <div class="wrap">
+        <h1>盒模型（Box Model）</h1>
+        <p class="subtitle">内容 content · 内边距 padding · 边框 border · 外边距 margin</p>
+
+        <div class="item">
+            <div class="a">228杨长鉷</div>
+        </div>
+
+        <div class="item">
+            <div class="b">228杨长鉷</div>
+        </div>
+
+        <div class="item">
+            <div class="c">228杨长鉷</div>
+        </div>
+    </div>
 </body>
 </html>

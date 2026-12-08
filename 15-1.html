@@ -1,57 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>数7游戏</title>
+  <title>15-1 数 7 游戏</title>
   <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f6f3ee;
+      color: #1f2937;
+      padding: 40px 16px 50px;
     }
-    h2 {
-      text-align: center;
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+      border: 1px solid #bbb;
+      border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      z-index: 10;
     }
-    .container {
+    .back-home:hover { background: linear-gradient(180deg, #fff 0%, #ececec 100%); }
+
+    .card {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px 34px 34px;
+      box-shadow: 0 8px 28px rgba(80, 60, 40, 0.08);
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .head h1 {
+      font-size: 24px;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .head h1 span { color: #f97316; }
+    .head .sub {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+    .head .by {
+      font-size: 11px;
+      color: #9ca3af;
+      letter-spacing: 1px;
+      padding-left: 12px;
+      border-left: 2px solid #f97316;
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+
+    /* 规则说明 */
+    .rule {
+      background: #fff8f1;
+      border: 1px solid #fde3c8;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .rule p {
+      font-size: 13px;
+      color: #92400e;
+      line-height: 1.9;
+    }
+    .rule .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: #fde8d2;
+      color: #b45309;
+    }
+    .chip.hollow {
+      background: #fff;
+      border: 1px dashed #fdba74;
+    }
+
+    /* 统计 */
+    .stats {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+    .stats b {
+      color: #f97316;
+      font-size: 15px;
+      margin: 0 2px;
+    }
+
+    /* 盒子网格 */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
     }
     .box {
-      width: 80px;
-      height: 80px;
-      border: 2px solid #333;
-      background-color: #e0e0e0;
+      aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      font-weight: bold;
-      color: #333;
-      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #c2410c;
+      background: #fff;
+      border: 1px solid #f6d5b4;
+      border-radius: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .special {
-      background-color: #ff6b6b;
-      color: #fff;
-      border-color: #c92a2a;
+    .box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.18);
+    }
+    /* 特殊盒子：留空，用实色块表示 */
+    .box.special {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      border-color: transparent;
+      box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .box.special:hover {
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+    }
+
+    .foot {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+      font-size: 11px;
+      color: #b0b5bd;
+      letter-spacing: 1px;
+    }
+
+    @media screen and (max-width: 768px) {
+      .card { padding: 22px 18px 26px; }
+      .container { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+      .box { font-size: 13px; border-radius: 8px; }
+      .head h1 { font-size: 20px; }
+    }
+    @media screen and (max-width: 420px) {
+      .container { grid-template-columns: repeat(5, 1fr); }
     }
   </style>
 </head>
 <body>
-  <h2>数7游戏 - 1到100</h2>
-  <div class="container" id="container"></div>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
+  <div class="card">
+    <div class="head">
+      <div>
+        <h1>数 <span>7</span> 游戏</h1>
+        <p class="sub">1 ~ 100，遇到 7 的倍数或末位是 7 就留空</p>
+      </div>
+      <div class="by">DESIGNED BY<br>杨长鉷</div>
+    </div>
+
+    <div class="rule">
+      <p>从 1 报到 100，满足以下任一条件的盒子不放数字，直接显示为空：</p>
+      <div class="chips">
+        <span class="chip">① 7 的倍数（7、14、21…）</span>
+        <span class="chip">② 末位数字是 7（7、17、27…）</span>
+        <span class="chip hollow">重叠数字只算一次（如 7、77）</span>
+      </div>
+    </div>
+
+    <p class="stats" id="stats">正在生成盒子…</p>
+
+    <div class="container" id="container"></div>
+
+    <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228</p>
+  </div>
+
   <script>
     var container = document.getElementById("container");
     var html = "";
+    var specialCount = 0;
+
     for (var i = 1; i <= 100; i++) {
+      // 条件：7 的倍数，或者末位数字是 7
       if (i % 7 === 0 || i % 10 === 7) {
-        html += '<div class="box special">盒子</div>';
+        specialCount++;
+        html += '<div class="box special" title="' + i + '"></div>';
       } else {
         html += '<div class="box">' + i + '</div>';
       }
     }
+
     container.innerHTML = html;
+
+    document.getElementById("stats").innerHTML =
+      '共 <b>100</b> 个盒子 ，其中空盒子 <b>' + specialCount + '</b> 个 ，' +
+      '数字盒子 <b>' + (100 - specialCount) + '</b> 个';
   </script>
 </body>
 </html>

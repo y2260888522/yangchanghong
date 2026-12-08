@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16-3 侧边栏图标菜单</title>
+  <link rel="stylesheet" href="font_5244828_c4e398q28pq/iconfont.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f0f2f5;
+      color: #1e293b;
+      padding: 36px 16px 50px;
+      line-height: 1.6;
+    }
+
+    .back-home {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+      border: 1px solid #bbb;
+      border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+    .back-home:hover { background: linear-gradient(180deg, #fff 0%, #ececec 100%); }
+
+    .layout {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    /* ===== 左：侧边栏菜单 ===== */
+    .sidebar {
+      width: 262px;
+      flex: none;
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 12px;
+      box-shadow: 0 4px 16px rgba(15, 40, 60, 0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #2563eb;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #eef2f6;
+      margin-bottom: 10px;
+    }
+    .brand i { font-size: 20px; }
+
+    .menu { list-style: none; }
+    .menu li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #475569;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .menu li a i {
+      font-size: 17px;
+      color: #94a3b8;
+      transition: color 0.2s;
+    }
+    .menu li a:hover { background: #f1f5f9; color: #2563eb; }
+    .menu li a:hover i { color: #2563eb; }
+    .menu li a.active {
+      background: #eff6ff;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .menu li a.active i { color: #2563eb; }
+
+    .badge-new {
+      margin-left: auto;
+      font-size: 10px;
+      color: #fff;
+      background: #f97316;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: normal;
+    }
+    .divider {
+      height: 1px;
+      background: #eef2f6;
+      margin: 8px 10px;
+      list-style: none;
+    }
+
+    /* ===== 右：对照表 ===== */
+    .panel {
+      flex: 1;
+      min-width: 0;
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 24px 24px;
+      box-shadow: 0 4px 16px rgba(15, 40, 60, 0.06);
+    }
+    .panel h1 {
+      font-size: 18px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .panel .src {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    .panel .src code {
+      background: #f1f5f9;
+      color: #2563eb;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    h2 {
+      font-size: 14px;
+      color: #0f172a;
+      margin: 20px 0 10px;
+      padding-left: 9px;
+      border-left: 3px solid #2563eb;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      border-bottom: 1px solid #eef2f6;
+      padding: 9px 8px;
+      text-align: left;
+    }
+    th {
+      color: #94a3b8;
+      font-weight: 500;
+      font-size: 12px;
+      background: #f8fafc;
+    }
+    td.cls {
+      font-family: Consolas, monospace;
+      color: #2563eb;
+      white-space: nowrap;
+    }
+    td.ico {
+      text-align: center;
+      width: 60px;
+    }
+    td.ico i { font-size: 18px; color: #475569; }
+    td.ico svg { width: 18px; height: 18px; }
+
+    .note {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+
+    .to-home {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 20px;
+      font-size: 13px;
+      color: #fff;
+      background: #2563eb;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .to-home:hover { background: #1d4ed8; }
+
+    .foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #eef2f6;
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    @media screen and (max-width: 860px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a href="./index.html" class="back-home">← 返回首页</a>
+
+  <div class="layout">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="iconfont icon-shouye"></i>杨长鉷的工作台
+      </div>
+      <ul class="menu">
+        <li><a href="javascript:;" class="active"><i class="iconfont icon-shouye"></i>首页</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-faxian"></i>发现</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-shangcheng"></i>商城</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-lianxifangshi"></i>联系方式</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-dianhua"></i>电话</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-weixin"></i>微信</a></li>
+        <li class="divider"></li>
+        <li><a href="javascript:;"><i class="iconfont icon-bianji"></i>编辑</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-langdu"></i>朗读</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-dianzan"></i>点赞</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-biaoqing"></i>表情</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-doubao"></i>AI 助手<span class="badge-new">NEW</span></a></li>
+        <li class="divider"></li>
+        <li><a href="javascript:;"><i class="iconfont icon-sousuo"></i>搜索</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-gengduo"></i>更多</a></li>
+        <li><a href="javascript:;"><i class="iconfont icon-denglu"></i>登录</a></li>
+      </ul>
+    </aside>
+
+    <!-- 对照表 -->
+    <section class="panel">
+      <h1>图标来源对照表</h1>
+      <p class="src">
+        font 图标来自本地 <code>font_5244828_c4e398q28pq/iconfont.css</code>，
+        iconfont 里没有合适图标的，用内联 SVG 补上。
+      </p>
+
+      <h2>一、iconfont 字体图标</h2>
+      <table>
+        <tr>
+          <th>类名</th>
+          <th>用途</th>
+          <th style="text-align:center;">图标</th>
+        </tr>
+        <tr><td class="cls">icon-shouye</td><td>首页</td><td class="ico"><i class="iconfont icon-shouye"></i></td></tr>
+        <tr><td class="cls">icon-faxian</td><td>发现</td><td class="ico"><i class="iconfont icon-faxian"></i></td></tr>
+        <tr><td class="cls">icon-shangcheng</td><td>商城</td><td class="ico"><i class="iconfont icon-shangcheng"></i></td></tr>
+        <tr><td class="cls">icon-lianxifangshi</td><td>联系方式</td><td class="ico"><i class="iconfont icon-lianxifangshi"></i></td></tr>
+        <tr><td class="cls">icon-dianhua</td><td>电话</td><td class="ico"><i class="iconfont icon-dianhua"></i></td></tr>
+        <tr><td class="cls">icon-weixin</td><td>微信</td><td class="ico"><i class="iconfont icon-weixin"></i></td></tr>
+        <tr><td class="cls">icon-bianji</td><td>编辑</td><td class="ico"><i class="iconfont icon-bianji"></i></td></tr>
+        <tr><td class="cls">icon-langdu</td><td>朗读</td><td class="ico"><i class="iconfont icon-langdu"></i></td></tr>
+        <tr><td class="cls">icon-dianzan</td><td>点赞</td><td class="ico"><i class="iconfont icon-dianzan"></i></td></tr>
+        <tr><td class="cls">icon-doubao</td><td>AI 助手</td><td class="ico"><i class="iconfont icon-doubao"></i></td></tr>
+      </table>
+      <p class="note">用法：<code style="background:#f1f5f9;padding:1px 5px;border-radius:3px;">&lt;i class="iconfont icon-shouye"&gt;&lt;/i&gt;</code>，大小改 font-size，颜色改 color。</p>
+
+      <h2>二、内联 SVG 补充（iconfont 无合适图标）</h2>
+      <table>
+        <tr>
+          <th>用途</th>
+          <th>说明</th>
+          <th style="text-align:center;">图标</th>
+        </tr>
+        <tr>
+          <td>收藏</td>
+          <td>星形，用于「收藏 / 评分」</td>
+          <td class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round">
+              <polygon points="12 2 15 9 22 9.3 16.5 13.8 18.5 21 12 16.8 5.5 21 7.5 13.8 2 9.3 9 9"/>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <td>喜欢</td>
+          <td>心形，用于「点赞 / 喜欢」</td>
+          <td class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <td>日历</td>
+          <td>日期选择、日程</td>
+          <td class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="4" width="18" height="17" rx="2"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <td>通知</td>
+          <td>铃铛，用于消息提醒</td>
+          <td class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <td>下载</td>
+          <td>向下箭头，用于导出 / 下载</td>
+          <td class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/>
+              <path d="m7 11 5 5 5-5"/>
+              <path d="M5 21h14"/>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <td>全球</td>
+          <td>地球，用于语言 / 地区切换</td>
+          <td class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18"/>
+              <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>
+            </svg>
+          </td>
+        </tr>
+      </table>
+      <p class="note">内联 SVG 的好处：可以直接用 <code style="background:#f1f5f9;padding:1px 5px;border-radius:3px;">stroke</code> / <code style="background:#f1f5f9;padding:1px 5px;border-radius:3px;">currentColor</code> 控制颜色和线宽，文件里不用额外加载字体。</p>
+
+      <a href="./index.html" class="to-home">返回首页</a>
+
+      <p class="foot">杨长鉷 · 计算机 24002 班 · 24001010228 · 16-3 侧边栏图标菜单</p>
+    </section>
+  </div>
+</body>
+</html>

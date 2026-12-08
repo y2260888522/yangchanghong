@@ -1,46 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>228ych</title>
+    <title>3-2 层叠样式表</title>
     <style>
-        h2{
-            background-color: black;
-            color: white;
+        body {
+            margin: 20px;
+            font-family: "Microsoft Yahei", sans-serif;
         }
-        .color0{
-            color:white;
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
         }
-        #color1{
-            color:aqua;
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
         }
-        #color2{
-            color: blue;
+        h1 {
+            background-color: #000;
+            color: #fff;
+            font-size: 20px;
+            padding: 4px 8px;
+            margin: 0 0 10px;
         }
-        #color3{
-            color:green;
+        .box1 {
+            width: 240px;
+            height: 165px;
+            background-color: #b5cd4a;
+            padding: 4px 6px;
         }
-        .box1{
-            width: 500px;
-            height: 500px;
-            background-color: blue;
+        .box2 {
+            width: 240px;
+            height: 95px;
+            background-color: #35c7f5;
+            padding: 4px 6px;
         }
-        .box2{
-            width: 500px;
-            height: 500px;
-            background-color: red;
+        .box1 h3,
+        .box1 p {
+            margin: 2px 0;
+        }
+        /* 选择器演示 */
+        .selector-title {
+            color: red;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .color0 {
+            color: #000;
+            font-size: 13px;
+        }
+        #color1 {
+            color: green;
+            font-size: 13px;
+        }
+        .name {
+            font-size: 13px;
+        }
+        .stu-id {
+            color: green;
+            font-size: 13px;
+        }
+        .attr-tip {
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
+    <h1>层叠样式表css</h1>
+
     <div class="box1">
-    <h2>层叠式样表</h2>
-    <h3>css选择器</h3>
-    <p>205</p> 
-    <p class="color0">选择器</p>
-    <p><span id="color1">杨长鉷</span></p>
+        <h3 class="selector-title">CSS选择器</h3>
+        <p class="color0">选择器</p>
+        <p class="name">姓名：<span id="color1">杨长鉷</span></p>
+        <p class="attr-tip">css属性</p>
     </div>
-    <div class="box2">228</div>
+
+    <div class="box2">
+        <p class="stu-id">学号：24001010228</p>
+    </div>
 </body>
 </html>

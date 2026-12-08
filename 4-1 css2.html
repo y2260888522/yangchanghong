@@ -1,50 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>4-1 css2</title>
     <style>
-        h2,h3,p{
+        body {
+            margin: 0;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            background: linear-gradient(180deg, #f7f7f7 0%, #e3e3e3 100%);
+            border: 1px solid #bbb;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .back-home:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+        }
+        h2, h3, p {
             padding: 0;
             margin: 0;
         }
-        #box{
-            padding:8px;
-            margin:20px;
-            border:1px solid #333;
-            font-size:12px;
+        h2 {
+            background-color: #000;
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            line-height: 36px;
         }
-        #box h3{
-            font-size:16px;
-            line-height:33px;
-            text-align:center;
-            color:red;
+        #box {
+            padding: 8px;
+            margin: 20px;
+            border: 1px solid #f00;
+            font-size: 12px;
         }
-        
-        h2{
-            background-color:#000;
-            color:#fff;
+        #box h3 {
+            font-size: 16px;
+            line-height: 33px;
+            text-align: center;
+            color: #00bcd4;
         }
-       
-        .info{
-            color:blue;
-            font-weight:bold;
+        .info {
+            color: #7b1fa2;
+            font-weight: bold;
         }
-      
-        .knowledge{
-            background-color:blue;
-            color:#fff;
+        .knowledge {
+            background-color: blue;
+            color: #fff;
         }
     </style>
 </head>
 <body>
-    <h2>css群组选择器和后代选择器</h2>
+    <a href="./index.html" class="back-home">← 返回首页</a>
+
+    <h2>css 群组选择器和后代选择器</h2>
     <div id="box">
-        <h3>css进阶</h3>
-        <p>学号:<span class="info">228</span>,姓名:<span class="info">杨长鉷</span>,班级:<span class="info">计科24002</span>,《高级网页设计》的学习难度:难死了,
-            本实例的知识点:<span class="knowledge">css 群组选择器和后代选择器</span>。
-            <a href="#">【更多】</a>
+        <h3>css 进阶</h3>
+        <p>学号: <span class="info">24001010228</span>, 姓名: <span class="info">杨长鉷</span>, 班级: <span class="info">计算机24002</span>, 《高级网页设计》的学习难度: 难死了,
+            本实例的知识点: <span class="knowledge">css群组选择器和后代选择器</span>。
+            <a href="https://www.baidu.com">百度一下</a>
         </p>
     </div>
 </body>
